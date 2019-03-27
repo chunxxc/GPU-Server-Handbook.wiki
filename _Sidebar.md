@@ -1,8 +1,7 @@
 **Server Overview**
 
-* [[GPU & CPU]]
-* [[Disk Partition]]
-* [[SYSTEM]]
+* [[Hardware]]
+* [[System]]
 * [[Useful Commands]]
 * [[Policy]]
 
