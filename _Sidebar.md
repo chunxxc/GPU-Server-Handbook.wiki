@@ -26,4 +26,4 @@
 
 **Other**
 
-* [[Useful Materials]](useful_materials)
+* [Useful Materials](useful_materials)
