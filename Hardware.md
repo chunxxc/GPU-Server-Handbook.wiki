@@ -1,9 +1,12 @@
-**hardware overview**
-
-This is a brief information for the core hardwares installed on the server
+**This is a brief information for the core hardwares installed on the server**
 
 ## GPU
-Nvidia [Tesla P100-PCIE-16GB] (https://www.nvidia.com/en-us/data-center/tesla-p100/)
+Nvidia [Tesla P100-PCIE-16GB](https://www.nvidia.com/en-us/data-center/tesla-p100/)
+ -Unit: P0
+ -Memory Size: 16GB
+ -Driver Version: 410.79
+ -CUDA Version: 10.0
+ -Using cuDNN: YES
 [[/images/gpu.jpg]]
 ## CPU
 
