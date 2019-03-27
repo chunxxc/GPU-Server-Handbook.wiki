@@ -1,3 +1,4 @@
+**Home**
 **Server Overview**
 
 * [[Hardware]]
