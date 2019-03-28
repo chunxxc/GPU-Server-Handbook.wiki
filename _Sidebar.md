@@ -22,7 +22,7 @@
 **Admin Guide**
 
 * [[READ before SUDO]] 
-* [[Creat New User]]
+* [Creat New User](creat_new_user)
 * [[Update the System]]
 * [[Email Template]]
 * [[Admin FAQ]]
