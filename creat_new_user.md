@@ -2,8 +2,7 @@
 ---
 ## ON SERVER
 ```
-sudo adduser user_name 
-initialize password 123123123 and put info like full name and email in other
+sudo adduser user_name (initialize password 123123123 and put info like full name and email in other)
 sudo su user_name 
 cd /home/user_name
 mkdir .ssh
