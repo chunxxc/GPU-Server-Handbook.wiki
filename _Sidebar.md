@@ -12,7 +12,7 @@
 
 * [[READ before LOGIN]]
 * [[Getting Started]]
-* [[How to Log In]]
+* [How to Log In](how_to_login)
 * [[Using Python]]
 * [[Using Tensorflow/Pytorch]]
 * [[Using Matlab]]
