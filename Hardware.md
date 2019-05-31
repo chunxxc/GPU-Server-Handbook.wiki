@@ -1,6 +1,6 @@
-In this section we detail the hardware available at each of the servers. This information can be useful to predict how much speed-up you can expect when transitioning from your local computer to the servers, or from one server to the other.
+In this section, we detail the hardware available at each of the servers. This information can be useful to predict how much speed-up you can expect when transitioning from your local computer to the servers, or from one server to the other.
 
-Most of the information included here is accessible from your command-line access, where launching `nvidia-smi`, `lscpu` or `lshw` will detail the included hardware and some of its specifications.
+Most of the information included here is accessible from your command-line access, where launching `nvidia-smi`, `lscpu`, `lshw`, `cat /etc/fstab`, or `cat /proc/partitions` will detail the included hardware and some of its specifications.
 
 # GPU-equipped server 0 (`gpu0.ee.kth.se`)
 
@@ -35,7 +35,7 @@ The partition table for the solid-state drive ([SSD](https://en.wikipedia.org/wi
 | 3 | 108GB | 967GB | 859GB | ext4 | `/data` |
 | 4 | 967GB | 1000GB | 33.3GB | swap | none |
 
-Partition number 1 is the boot partition (mounted in /boot/). Partition number 2 is the system partition, where the syste-wide installed programs are located. Partition number 3 is the _fast data_ partition, where each user has a directory `/data/`_username_ to place data or personal programs that will need to be loaded promptly to speed up experiments. This _fast data_ directory is linked to each user's home directory as `/home/`_username_`/fast_data`. Partition 4 is [SWAP space](https://en.wikipedia.org/wiki/Paging#Unix_and_Unix-like_systems) to ensure the system does not crash if the system runs out of [RAM](https://en.wikipedia.org/wiki/Random-access_memory).
+Partition number 1 is the boot partition (mounted in /boot/). Partition number 2 is the system partition, where the system-wide installed programs are located. Partition number 3 is the _fast data_ partition, where each user has a directory `/data/*username*` to place data or personal programs that will need to be loaded promptly to speed up experiments. This _fast data_ directory is linked to each user's home directory as `/home/*username*/fast_data`. Partition 4 is [SWAP space](https://en.wikipedia.org/wiki/Paging#Unix_and_Unix-like_systems) to ensure the system does not crash if the system runs out of [RAM](https://en.wikipedia.org/wiki/Random-access_memory).
 
 ### HDD
 
