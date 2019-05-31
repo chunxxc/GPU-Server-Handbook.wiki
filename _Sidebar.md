@@ -1,14 +1,14 @@
 **[[Home]]**
 
 
-**Server Overview**
+**Servers' overview**
 
 * [[Hardware]]
 * [[System]]
 * [[Useful Commands]]
 * [[Policy]]
 
-**User Guide**
+**User guide**
 
 * [[READ before LOGIN]]
 * [[Getting Started]]
@@ -19,7 +19,7 @@
 * [[Tips for Speeding up!]]
 * [[User FAQ]]
 
-**Admin Guide**
+**Admin guide**
 
 * [[READ before SUDO]] 
 * [Creat New User](creat_new_user)
