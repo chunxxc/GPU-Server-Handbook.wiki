@@ -4,5 +4,5 @@ For any doubts, contact your friendly administrators
 
 | Name | e-mail |
 | -- | -- |
-| Xuechun Xu | chunx@kth.se |
-| Pol del Aguila Pla | poldap@kth.se | 
+| [Xuechun Xu](https://www.kth.se/profile/chunx) | chunx@kth.se |
+| [Pol del Aguila Pla](https://poldap.github.io) | poldap@kth.se | 
