@@ -8,8 +8,9 @@ ssh you_username@gpu1.ee.kth.se -p 1024 -i path_to_your_private_key
 ```
 **If you generated the key with ssh-keygen, its path is most likely to be 'home/.ssh/YOUR_LOCAL_USERNAME'**
 ## Windows with Putty
-On your local machine with Window system, run Putty conlient and configure the IP address as 'gpu1.ee
-kth.se' and port 1024. Log in with the given username.
+
+On your local machine with Window system, run Putty conlient and configure the IP address as 'gpu1.kth.se' and port 1024. Log in with the given username.
+
 **You will need to give Putty your private key, and if you encrypted it using a passphrase, you will need to tell that to Putty too.**
 ---
 # After successful log in
