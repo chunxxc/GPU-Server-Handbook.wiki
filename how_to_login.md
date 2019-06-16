@@ -1,19 +1,17 @@
-# Log in to the server via SSH
+# Log in to the server via SSH #
 After you have receive the confirm email from tha administrators, it is important that you log in to the server and change your password as soon as possible. All users access the sever remotely [SSH](https://en.wikipedia.org/wiki/Secure_Shell) command. To log in the server, on your local machine:
 
-## Linux & MacOS
+## Linux & MacOS ##
 On your local machine with linux/MacOS, open a terminal and type:
 ```
 ssh you_username@gpu1.ee.kth.se -p 1024 -i path_to_your_private_key
 ```
 **If you generated the key with ssh-keygen, its path is most likely to be 'home/.ssh/YOUR_LOCAL_USERNAME'**
-## Windows with Putty
+## Windows with Putty ##
 
-On your local machine with Window system, run Putty conlient and configure the IP address as 'gpu1.kth.se' and port 1024. Log in with the given username.
-
-**You will need to give Putty your private key, and if you encrypted it using a passphrase, you will need to tell that to Putty too.**
+On your local machine with Window system, run Putty conlient and configure the IP address as 'gpu1.kth.se' and port 1024. Log in with the given username.You will need to give Putty your private key, and if you encrypted it using a passphrase, you will need to tell that to Putty too.
 ---
-# After successful log in
+# After successful log in #
 
 **When you log in to the server, the login password is typically not needed, but you are still advised to change it asap with comman 'passwd' once you are in.**
 
@@ -23,5 +21,5 @@ Once you are on the server, it is generally suggested to check up the server usa
 
 2.Check system status with 'htop'. This will show a dynamic window on which list of process and other information is showed, e.g. process ID, owner user, cpu usage, memory usage. Use this window to identify your process and check if it is alive. Quit the window by type 'q'.
 
-## Log out the server with ctrl+d or type 'exit'
+## Log out the server with ctrl+d or type 'exit' ##
 
