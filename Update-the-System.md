@@ -52,8 +52,8 @@ Download the Bazel source and bootstrap it on the server in local user libs (do 
 
 then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
 ./configure: 
-OpenCL: No
-ComeputeCPP: No
-ROCM: no
-TensorRT: NO
-use clang as CUDA compiler: No
+* OpenCL: No
+* ComeputeCPP: No
+* ROCM: no
+* TensorRT: NO
+* use clang as CUDA compiler: No
