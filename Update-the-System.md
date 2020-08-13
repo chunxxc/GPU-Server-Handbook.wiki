@@ -40,7 +40,7 @@ sudo add-apt-repository ppa:deadsnakes/ppa # alternative ppa that has newest lib
 sudo apt-get install pythonX.Y,pythonX.Y-dev # the old version still exist, they are all at /usr/bin/python*
 sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/pythonX.Y N # add the python as one alternative
 ```
-:exclamation:  CAUSION! There can have only one pip in the system! Do not try to install python pip3, which means: DO NOT >>pip install --upgrade pip
+:exclamation:  CAUSION! There can only be one pip in the system! Do not try to install python pip3, which means: DO NOT $pip install --upgrade pip!
 ```
 sudo update-alternatives --config python3 # set prior for which python to use when hit "python3"
 ```
@@ -48,11 +48,12 @@ sudo update-alternatives --config python3 # set prior for which python to use wh
 ```
 sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /usr/lib/python3/dist-packages/apt_pkg.so
 ```
-Download the Bazel source and bootstrapped in on machine in local libs follow this:https://docs.bazel.build/versions/master/install-compile-source.html#download-distfile
-then follow here :https://www.tensorflow.org/install/source (but be aware of sudo except for Bazel, which is only needed locally to create the image)
+Download the Bazel source and bootstrap it on the server in local user libs (do not sudo) follow this:https://docs.bazel.build/versions/master/install-compile-source.html#download-distfile
+
+then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
 ./configure: 
 OpenCL: No
 ComeputeCPP: No
-ROCM: yes
+ROCM: no
 TensorRT: NO
 use clang as CUDA compiler: No
