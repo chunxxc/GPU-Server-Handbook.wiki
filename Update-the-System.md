@@ -59,8 +59,8 @@ then follow here:https://www.tensorflow.org/install/source (but be aware: all co
 * use clang as CUDA compiler: No
 ### :crying_cat_face: Up to now 4 hours has past, leave it overnight for Bazel to work.
 
-/sudo pip build/ the package and things be good to go!
-
+`sudo pip build` the package and things be good to go!
+## Check Tensorflow with none admin user account
 check if Tensorflow is using GPU with 
 - tf 2
 ``` 
@@ -80,4 +80,4 @@ with tf.Session() as sess:                                                      
 > mind the two setting TF_FORCE_GPU_ALLOW_GROWTH=true and TF_CPP_MIN_LOG_LEVEL=3, see if they still works
 
 ## And it is not done yet
-A good administrator will also prepare the TensorFlow 1.x package as an alternative choice for the users (:cat2:  be a good administrator!)
+A good administrator will also prepare the TensorFlow 1.x package as an alternative choice for the users (:cat2:  but I am not a good admin)
