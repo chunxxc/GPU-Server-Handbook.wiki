@@ -16,4 +16,8 @@ $source PATH_TO_YOUR_CHOICE_OF_VENV/bin/activate
 $pip3 install tensorflow-gpu==1.15
 ```
 > after deactivating the specific venv you will be able to use TensorFlow 2.3 agian
-
+## System-wide settings about TensorFlow
+```
+TF_FORCE_GPU_ALLOW_GROWTH=true # prevent TensorFlow to allocate all memories on GPU
+TF_CPP_MIN_LOG_LEVEL=3 # prevent TensorFlow to log debugging message
+```
