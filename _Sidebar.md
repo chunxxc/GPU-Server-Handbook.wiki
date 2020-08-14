@@ -14,7 +14,7 @@
 * [[Getting Started]]
 * [How to Log In](how_to_login)
 * [[Using Python]]
-* [[Using Tensorflow/Pytorch]]
+* [[Using Tensorflow]]
 * [[Using Matlab]]
 * [[Tips for Speeding up!]]
 * [[User FAQ]]
