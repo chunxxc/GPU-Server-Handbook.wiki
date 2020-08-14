@@ -81,5 +81,20 @@ with tf.Session() as sess:                                                      
 ```
 > mind the two setting TF_FORCE_GPU_ALLOW_GROWTH=true and TF_CPP_MIN_LOG_LEVEL=3, see if they still works
 
-## And it is not done yet
+### And it is not done yet
 A good administrator will also prepare the TensorFlow 1.x package as an alternative choice for the users (:cat2:  but I am not a good admin)
+## Update PyTorch
+> It pretty straight forward (no), just take LOOOOG time
+
+Download the src pack and build from source (since we are using the newest CUDA) follow here:https://pytorch.org/
+
+:exclamation: all steps in the github installation guide can be done without sudo except for the final `setup.py install`
+
+- verify if pytorch is using GPU with ```print(torch.rand(2,3).cuda())```. If it insist it is not complied with CUDA, uninstall it and reinstall with pip3.
+
+## finally, Matlab
+> As the administor, sacrifices your own license (at least MATHWORK is not limiting number of software to install :cat: 
+
+You will need the screen to download/update MATLAB, get the key from Big Boss J and go! :running_woman: 
+
+:snowflake: The room is frozen and as dry as the desert. wear warm cloth
