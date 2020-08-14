@@ -19,7 +19,7 @@ sudo apt-get install nvidia-XXX
 ```
 sudo apt autoremove # remove the leftovers
 ```
-## Install CUDA Toolkit 
+## Install new CUDA Toolkit 
 Follow this https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal
 - remember to change the ENV path in /etc/bash.bashrc:
 ```
@@ -57,4 +57,27 @@ then follow here:https://www.tensorflow.org/install/source (but be aware: all co
 * ROCM: no
 * TensorRT: NO
 * use clang as CUDA compiler: No
-### :crying_cat_face: Up to now 4 hours has past
+### :crying_cat_face: Up to now 4 hours has past, leave it overnight for Bazel to work.
+
+/sudo pip build/ the package and things be good to go!
+
+check if Tensorflow is using GPU with 
+- tf 2
+``` 
+a = tf.constant([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+b = tf.constant([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+c = tf.matmul(a, b)
+```
+- tf 1
+```
+sess = tf.Session(config=tf.ConfigProto(log_device_placement=True))
+a = tf.constant([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+b = tf.constant([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
+c = tf.matmul(a, b)
+with tf.Session() as sess:                                                                            │
+   print (sess.run(c))
+```
+> mind the two setting TF_FORCE_GPU_ALLOW_GROWTH=true and TF_CPP_MIN_LOG_LEVEL=3, see if they still works
+
+## And it is not done yet
+A good administrator will also prepare the TensorFlow 1.x package as an alternative choice for the users (:cat2:  be a good administrator!)
