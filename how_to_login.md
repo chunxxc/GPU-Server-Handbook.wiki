@@ -1,17 +1,18 @@
-# Log in to the server via SSH #
-After you have receive the confirm email from tha administrators, it is important that you log in to the server and change your password as soon as possible. All users access the sever remotely [SSH](https://en.wikipedia.org/wiki/Secure_Shell) command. To log in the server, on your local machine:
+# Log in to the server via SSH 
+After you have receive the confirm email from tha administrators, it is important that you log in to the server and get familiar with the system. All users access the server remotely [SSH](https://en.wikipedia.org/wiki/Secure_Shell) command. 
 
-## Linux & MacOS ##
+## Linux & MacOS 
 On your local machine with linux/MacOS, open a terminal and type:
 ```
 ssh you_username@gpu1.ee.kth.se -p 1024 -i path_to_your_private_key
 ```
-**If you generated the key with ssh-keygen, its path is most likely to be 'home/.ssh/YOUR_LOCAL_USERNAME'**
-## Windows with Putty ##
+> If you generated the key with ssh-keygen, its path is most likely to be 'home/.ssh/YOUR_LOCAL_USERNAME'**
+## Windows 
 
-On your local machine with Window system, run Putty conlient and configure the IP address as 'gpu1.kth.se' and port 1024. Log in with the given username.You will need to give Putty your private key, and if you encrypted it using a passphrase, you will need to tell that to Putty too.
----
-# After successful log in #
+On your local machine with Window system, run Putty conlient and configure the IP address as 'gpu1.kth.se' and port 1024. Log in with the given username. You will need to give Putty your private key, and if you encrypted it using a passphrase, you will need to tell that to Putty too.
+
+There are also way to [ssh with Windows terminal](https://docs.microsoft.com/en-us/windows/terminal/tutorials/ssh)
+# After successful log in
 
 **When you log in to the server, the login password is typically not needed, but you are still advised to change it asap with comman 'passwd' once you are in.**
 
