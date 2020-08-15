@@ -10,8 +10,6 @@
 
 **User guide**
 
-* [[READ before LOGIN]]
-* [[Getting Started]]
 * [How to Log In](how_to_login)
 * [[Using Python]]
 * [[Using Tensorflow]]
@@ -21,7 +19,6 @@
 
 **Admin guide**
 
-* [[READ before SUDO]] 
 * [Creat New User](creat_new_user)
 * [[Update the System]]
 * [[Email Template]]
