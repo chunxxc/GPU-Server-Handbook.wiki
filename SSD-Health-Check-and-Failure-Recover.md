@@ -16,6 +16,6 @@ $sudo hdfparm -I /dev/*
 $sudo smartctl -a /dev/*
 ```
 > smartctl is also usefull to monitoring the general health status, e.g. temperature, of the SSDs.
-### SSD with ERRORMODE firmware (only use this method when the warranty expired (hardware warranty is three years and until 2022 summer perhaps)
+### Ressurect SSD with ERRORMODE firmware 
 Now with SAMSUNG MZ7LM1T9HMJP-00005, if you can still communicate via SATA and it shows 'ERRORMODE' on firmware and 1Gb size(instead of 1.9Tb) from SMART data, there is a way to save the SSD but the data will be lost. Given the SSD is worth 6000+SEK, it will be useful.
 > basically it follows the guide here: https://blog.muwave.de/2019/09/samsung-ssd-resurrection/
