@@ -17,4 +17,4 @@ $sudo smartctl -a /dev/*
 ```
 > smartctl is also usefull to monitoring the general health status, e.g. temperature, of the SSDs.
 ### SSD with ERRORMODE firmware
-> basically it follows the guide here: [https://blog.muwave.de/2019/09/samsung-ssd-resurrection/]
+> basically it follows the guide here: https://blog.muwave.de/2019/09/samsung-ssd-resurrection/
