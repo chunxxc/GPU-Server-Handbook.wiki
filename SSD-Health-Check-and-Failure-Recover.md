@@ -10,7 +10,7 @@ These two commands show useful information about the current Raid array. In rare
 $sudo mdadm --stop
 $sudo configure_raid_array.py -r
 ```
-Most commonly, the Raid array is broken due to SSD failure. If this is the case, do not hesitate to **contact the suppliers for replacement**, Joakim will pay for happily pay for it.
+Most commonly, the Raid array is broken due to SSD failure. If this is the case, do not hesitate to **contact the suppliers for replacement**, Joakim will happily pay for it.
 ```
 $sudo hdfparm -I /dev/*
 $sudo smartctl -a /dev/*
