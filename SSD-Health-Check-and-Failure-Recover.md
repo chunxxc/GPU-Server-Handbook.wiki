@@ -10,7 +10,7 @@ These two commands show useful information about the current Raid array. In rare
 $sudo mdadm --stop
 $sudo configure_raid_array.py -r
 ```
-Most commonly, the Raid array is broken due to SSD failure. If this is the case, do not hesitate to **contact the suppliers for replacement** as although we bought the dgx-station with one-year warranty. 'if you purchase	a one-year plan	the following hardware-related	Support	Services will have a	duration of three years	following your purchase	of a DGX Station' https://images.nvidia.com/content/technologies/deep-learning/pdf/NVIDIA-DGX-Support-Services-170817.pdf
+Most commonly, the Raid array is broken due to SSD failure. If this is the case, do not hesitate to **contact the suppliers for replacement**, someone will pay for it eventually.
 ```
 $sudo hdfparm -I /dev/*
 $sudo smartctl -a /dev/*
