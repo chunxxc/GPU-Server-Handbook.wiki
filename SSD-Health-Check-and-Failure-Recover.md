@@ -1,3 +1,18 @@
 Currently, there are 4 identical SSDs on the dgx-station, among which one is the OS storage mounted on /, other three cards formating Raid5 array as data storage. Set the Raid level to 5 to prevent total data loss.
 
 ### Commandline tool to check SSD health
+```
+$lsblk
+$sudo mdadm -D /dev/md0
+```
+These two commands show useful information about the current Raid array. In rare case, you will need to stop the raid and completely rebuild it with (data will be lost if operating under Raid0)
+```
+$sudo mdadm --stop
+$sudo configure_raid_array.py -r
+```
+Most commonly, the Raid array will be broken due to SSD failure. Now with SAMSUNG MZ7LM1T9HMJP-00005, if the you can still communicate via SATA and the it shows 'ERRORMODE' for firmware on SMART data and 1Gb size(instead of 1.9Tb), there is a way to save the SSD but the data will be lost. Given the SSD is worth 6000+SEK, it will be usefull.
+```
+$sudo hdfparm -I /dev/*
+$sudo smartctl -a /dev/*
+```
+> smartctl is also usefull to monitoring the general health status, e.g. temperature, of the SSDs.
