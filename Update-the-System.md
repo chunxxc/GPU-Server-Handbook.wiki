@@ -16,7 +16,8 @@ sudo apt-get install nvidia-XXX
 ```
 > perhaps a reboot is needed again
 - test nvidia-smi should now work agian
- - perform another $sudo apt full-upgrade so that the dgx-os system is updated according to the gpu-driver as well
+## Sudo apt upgrade again
+- perform another $sudo apt full-upgrade so that the dgx-os system is updated according to the gpu-driver as well
 ```
 sudo apt autoremove # remove the leftovers
 ```
