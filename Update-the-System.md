@@ -19,6 +19,7 @@ sudo apt-get install nvidia-XXX
 ## Sudo apt upgrade again
 - perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well
 ```
+$sudo apt-get update # this update the view of the system software manager
 $sudo apt full-upgrade
 $sudo apt autoremove # remove the leftovers
 ```
