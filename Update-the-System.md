@@ -37,6 +37,7 @@ then do:
 source /etc/bash.bashrc
 ```
 for cuDNN: https://developer.nvidia.com/rdp/cudnn-download (need register account and use the general linux tar file) and follow:https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html
+:safety_pin: sometimes it is also good to check if the dgx-os-system has any valueable updates https://docs.nvidia.com/dgx/dgx-os-desktop-release-notes/index.html
 ## Update python
 :exclamation:  CAUSION! Carefully check what Tensorflow supports which python version, sometime the old TF 1.X don't work the newest python!
 ```
@@ -52,7 +53,6 @@ sudo update-alternatives --config python3 # set prior for which python to use wh
 ```
 sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /usr/lib/python3/dist-packages/apt_pkg.so
 ```
-! sometime it is also good to check if the dgx-os-system has any valueable updates https://docs.nvidia.com/dgx/dgx-os-desktop-release-notes/index.html
 ## Now tensorflow
 
 Download the Bazel source and bootstrap it on the server in local user libs (do not sudo) follow this:https://docs.bazel.build/versions/master/install-compile-source.html#download-distfile
