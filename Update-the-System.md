@@ -96,8 +96,6 @@ Download the src pack and build from source (since we are using the newest CUDA)
 - verify if pytorch is using GPU with ```print(torch.rand(2,3).cuda())```. If it insist it is not complied with CUDA, uninstall it and reinstall with pip3.
 
 ## finally, Matlab
-> As the administor, sacrifices your own license (at least MATHWORK is not limiting number of software to install :cat: 
-
-You will need the screen to download/update MATLAB, get the key from Big Boss J and go! :running_woman: 
+> you will need to ask the IT group to issue an admin license so that it supports multi-users. 
 
 :snowflake: The room is frozen and as dry as the desert. wear warm cloth
