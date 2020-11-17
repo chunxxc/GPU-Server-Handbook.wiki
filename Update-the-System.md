@@ -17,7 +17,7 @@ sudo apt-get install nvidia-XXX
 > perhaps a reboot is needed again
 - test nvidia-smi should now work agian
 ## Sudo apt upgrade again
-- perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well
+- perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well. But be carefull as in dgx-OS 4.6 the nvsm is only working with python3.6
 ```
 $sudo apt-get update # this update the view of the system software manager
 $sudo apt full-upgrade
