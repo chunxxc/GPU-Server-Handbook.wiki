@@ -17,9 +17,10 @@ sudo apt-get install nvidia-XXX
 > perhaps a reboot is needed again
 - test nvidia-smi should now work agian
 ## Sudo apt upgrade again
-- perform another $sudo apt full-upgrade so that the dgx-os system is updated according to the gpu-driver as well
+- perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well
 ```
-sudo apt autoremove # remove the leftovers
+$sudo apt full-upgrade
+$sudo apt autoremove # remove the leftovers
 ```
 ## Install new CUDA Toolkit 
 Follow this https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal
