@@ -14,7 +14,7 @@ do
     echo "Creating user $uname"
     sudo adduser $uname
     sudo mkdir /data/$uname
-    sudo chown $uname:$uname /data/$uname
+    sudo chown -R $uname:$uname /data/$uname
     sudo ln -s /data/$uname /home/$uname/fast_data
 done
 ```
