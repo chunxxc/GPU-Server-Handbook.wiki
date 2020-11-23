@@ -2,7 +2,7 @@ In this section, we detail the hardware available at each of the servers. This i
 
 Most of the information included here is accessible from your command-line access, where launching `nvidia-smi`, `lscpu`, `lshw`, `cat /etc/fstab`, or `cat /proc/partitions` will detail the included hardware and some of its specifications.
 
-# GPU-equipped server 0 (`gpu0.ee.kth.se`)
+# DGX-station server (`ise-dgx.ee.kth.se`)
 
 # GPU-equipped server 1 (`gpu1.ee.kth.se`)
 
