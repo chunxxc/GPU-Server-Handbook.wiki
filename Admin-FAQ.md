@@ -1,0 +1,1 @@
+If experience a power outage, the server room on floor 4 will have its fuse temporally disabled when the power get back. Go to the server room and look left on the wall for the electricity control box, turn the "manuell Förbikopplare B3" button on again. (Or just try every button on the wall!)
