@@ -7,10 +7,10 @@ Using a virtual environment is a win-win solution for server users and to parall
 
 - with python3
 ```
-$python3 -m venv PATH_TO_YOUR_VENV
+$python3 -m venv --system-site-packages PATH_TO_YOUR_VENV
 
 ```
-:exclamation:  if you want to use TensorFlow2.3 with optimized GPU performance, add the ```--system-site-packages``` option when create
+:exclamation: add the ```--system-site-packages``` option only if you want to use TensorFlow2.3 and Pytorch with optimized GPU performance. 
 Once it finished initialization, activate it with ```$source PATH_TO_YOUR_VENV/bin/activate```. While it remains activated, all packages/libraries installed are kept inside this environment. Deactivate the environment with ```$deactivate```. 
 
 - with conda
