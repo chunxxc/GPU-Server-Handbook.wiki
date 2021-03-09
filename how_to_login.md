@@ -4,7 +4,10 @@ After you have receive the confirm email from tha administrators, it is importan
 ## Linux & MacOS 
 On your local machine with linux/MacOS, open a terminal and type:
 ```
+# access to gpu1 machine
 ssh you_username@gpu1.ee.kth.se -p 1024 -i path_to_your_private_key
+# access to dgx machine
+ssh you_username@ise-dgx.ee.kth.se -p 1024 -i path_to_your_private_key
 ```
 > If you generated the key with ssh-keygen, its path is most likely to be 'home/.ssh/YOUR_LOCAL_USERNAME'**
 ## Windows 
