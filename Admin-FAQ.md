@@ -10,4 +10,4 @@ To list the existing users:
 ```
 less /etc/passwd
 ```
-and quite with 'q'
+and quit with 'q'
