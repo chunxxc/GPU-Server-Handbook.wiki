@@ -1,8 +1,8 @@
 # HELP, there is a power shortage!
 Well, wait until Ellevio fixes its business. After the power outage, the server room on floor 4 will have its fuse temporally disabled. Go to the server room and look left on the wall for the electricity control box, turn the "manuell Förbikopplare B3" button on again. (Or just try every button on the wall! (NO))
 
-# How to list all users in server:
-To see the current active user (logged in):
+# How to list all users on the server?
+To see the currently active user (logged in):
 ```
 who
 ```
@@ -10,3 +10,4 @@ To list the existing users:
 ```
 less /etc/passwd
 ```
+and quite with 'q'
