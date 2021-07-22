@@ -11,11 +11,13 @@ $sudo gdisk /dev/new_disk_name
 It will open a dialog where press 'n' to create a new partition on it, then chose '1'(default) for partition index, also first and last (default) sectors which gives you largest space, the chose 'fd00' for RAID type. Finally, type 'i' to write the partition.  
 
 Then  ```$lsblk``` should give you a new partition new_disk_name1, which also appears in /dev/new_disk_name1
+
 2. Create RAID 1 with the pre-existing disk set as 'missing'
 ```
 $sudo mdadm --create /dev/md1 --level=1 --raid-devices=2 missing /dev/new_disk_name1
 ```
 Now you should see /dev/md1 existing
+
 3. Format the new RAID and copy the pre-existing disk  
 This step will erase all data in the formated card  
 ```
@@ -28,7 +30,7 @@ $sudo mkdir /mnt/new_raid
 $sudo mount /dev/md1 /mnt/new_raid
 $rsync -aAXHv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} / /mnt/new_raid
 ```
-
+This will take 12h++ since we are talking about 2TB... go home and relax!
 ### Commandline tool to check SSD health and recover
 ```
 $lsblk
