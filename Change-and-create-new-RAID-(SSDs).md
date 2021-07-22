@@ -1,6 +1,6 @@
 Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS storage mounted on /, cards No2-4 on /raid_storage. Cards  2-4 act as a Raid-5 array for data storage. Card No5 is the mirror of No1 since they are in Raid 1. (We use to have the Raid level 0 to achieve maximum storage space, but well, the SSD is too fragile to risk data loss) 
 ### Creating new RAID 1
-The first thing is to **shut down the station** and gets the spare SSD card physically mounted;\n
+The first thing is to **shut down the station** and gets the spare SSD card physically mounted;  
 To create a new RAID without erasing all data, I followed this guide: https://wiki.archlinux.org/title/Convert_a_single_drive_system_to_RAID. But here is a summary:
 1. 
 
