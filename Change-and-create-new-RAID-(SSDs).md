@@ -1,35 +1,42 @@
-Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS storage mounted on /, cards No2-4 on /raid_storage. Cards  2-4 act as a Raid-5 array /dev/md0 for data storage. Card No5 is the mirror of No1 since they are in Raid 1 /dev/md1. (We use to have the Raid level 0 to achieve maximum storage space, but well, the SSD is too fragile to risk data loss) 
-### Creating new RAID 1
+It is software RAID on dgx-station, mainly managed by **mdadm**  
+
+Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is the mirror of No1, forming a Raid 1 array (/sda2 + /sde2 -> /dev/md123). 
+
+### Creating new RAID 1 with boot disk
 **The first thing is to shut down the station and gets the spare SSD card physically mounted;**  
 (and you will need to get 4 screws somewhere somehow)
 
-To create a new RAID without erasing all data, I followed this guide skipping the new boot setting (not degrading anycard): https://wiki.archlinux.org/title/Convert_a_single_drive_system_to_RAID. But here is a summary:
-1. Prepare the new card and partition. Just go with the largest partition and set the type to Linux Raid (fd00)  
-This step will erase all data in the parted card
+I(Xuechun) decided to have a RAID1 on / but not on /root/efi. It seems not necessary and also complicated to set up one boot path from RAID, instead, the feasible and modern solution is to just ask grup to remember two places of boot path (/sda1 -> /boot/efi and /sde1 -> /boot/eficopy)
+
+1. Prepare the new card and partition. Create identical partition on /sde with /sda and set the /sde2 to Linux Raid (fd00) 
+This step will erase all data on /sde
 ```
 $lsblk (to check the new disk name)
-$sudo gdisk /dev/new_disk_name
+$sudo sfdisk -d /dev/sda | sfdisk --force /dev/sde
+$sudo fdisk /dev/sde
 ```
-It will open a dialog where press 'n' to create a new partition on it, then chose '1'(default) for partition index, also first and last (default) sectors which gives you largest space, the chose 'fd00' for RAID type. Finally, type 'i' to write the partition.  
-
-Then  ```$lsblk``` should give you a new partition new_disk_name1, which also appears in /dev/new_disk_name1
-
+The last line will open a dialog where press 't' to modify the partition type, then chose '2' for partition index, then chose 'fd00' for RAID type. Finally, type 'w' to write the partition and exit.  
+You can then use ```$lsblk -f``` to verify the partitions. The next step is to creat another efi part in /dev/sde1 and reconfigure grup2
+```
+$sudo mkfs.vfat /dev/sde1 
+$sudo mount /dev/sde1 /boot/eficopy
+```
 2. Create RAID 1 with the pre-existing disk set as 'missing'
 ```
-$sudo mdadm --create /dev/md1 --level=1 --raid-devices=2 missing /dev/new_disk_name1
+$sudo mdadm --create /dev/md123 --level=1 --raid-devices=2 missing /dev/sde2 #(no need to use metadata=0.9)
 ```
-Now you should see /dev/md1 existing
+Now you should see /dev/md123 existing
 
-3. Format the new RAID and copy the pre-existing disk  
+3. Format the new RAID, mount it and copy the old data  
 This step will erase all data in the formated card  
 ```
 $lsblk -f (this will list all file system type in all card, which in our case is all ext4)
-$sudo mkfs.ext4 /dev/md1
+$sudo mkfs.ext4 /dev/md123
 ```
-Now temporally mount the /dev/md1 and copy the pre-existing disk (remember to exclude /raid/*!) into it (and better to use 'rsync' than 'cp' or 'dd')
+Now temporally mount the /dev/md123 and copy the pre-existing disk (remember to exclude /raid/*!) into it (and better to use 'rsync' than 'cp' or 'dd')
 ```
 $sudo mkdir /mnt/new_raid
-$sudo mount /dev/md1 /mnt/new_raid
+$sudo mount /dev/md123 /mnt/new_raid
 $rsync -aAXHv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/raid/*"} / /mnt/new_raid
 ```
 This will take 12h++ since we are talking about 2TB... go home and relax!
