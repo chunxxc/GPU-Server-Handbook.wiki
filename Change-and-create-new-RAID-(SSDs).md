@@ -26,11 +26,11 @@ This step will erase all data in the formated card
 $lsblk -f (this will list all file system type in all card, which in our case is all ext4)
 $sudo mkfs.ext4 /dev/md1
 ```
-Now temporally mount the /dev/md1 and copy the pre-existing disk into it (and better to use 'rsync' than 'cp' or 'dd')
+Now temporally mount the /dev/md1 and copy the pre-existing disk (remember to exclude /raid/*!) into it (and better to use 'rsync' than 'cp' or 'dd')
 ```
 $sudo mkdir /mnt/new_raid
 $sudo mount /dev/md1 /mnt/new_raid
-$rsync -aAXHv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found"} / /mnt/new_raid
+$rsync -aAXHv --exclude={"/dev/*","/proc/*","/sys/*","/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/raid/*"} / /mnt/new_raid
 ```
 This will take 12h++ since we are talking about 2TB... go home and relax!
 ### Commandline tool to check SSD health and recover
