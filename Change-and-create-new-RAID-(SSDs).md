@@ -20,7 +20,10 @@ You can then use ```$lsblk -f``` to verify the partitions. The next step is to c
 ```
 $sudo mkfs.vfat /dev/sde1 
 $sudo mount /dev/sde1 /boot/eficopy
+$sudo cp -a /boot/efi/. /boot/eficopy
+$dpkg-reconfigure grub-efi-amd64 (let grup2 checkout the new ESP path)
 ```
+And add an entry in /etc/fstab so that the system automatically mount the /boot/eficopy as well.
 2. Create RAID 1 with the pre-existing disk set as 'missing'
 ```
 $sudo mdadm --create /dev/md123 --level=1 --raid-devices=2 missing /dev/sde2 #(no need to use metadata=0.9)
