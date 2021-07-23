@@ -2,9 +2,9 @@ It is software RAID on dgx-station, mainly managed by **mdadm**
 
 Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is the mirror of No1, forming a Raid 1 array (/sda2 + /sde2 -> /dev/md123). 
 
-### Creating new RAID 1 with boot disk
+### How to create new RAID 1 with existing disk
 **The first thing is to shut down the station and gets the spare SSD card physically mounted;**  
-(and you will need to get 4 screws somewhere somehow)
+(don't forget the 4 tiny screws in the package and bring a screwer!)
 
 I(Xuechun) decided to have a RAID1 on / but not on /root/efi. It seems not necessary and also complicated to set up one boot path from RAID, instead, the feasible and modern solution is to just ask grup to remember two places of boot path (/sda1 -> /boot/efi and /sde1 -> /boot/eficopy)
 
