@@ -4,7 +4,7 @@ Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the
 /sda1 + /sde1 -> /dev/md1  (UEFI boot path)
 /sda2 + /sde2 -> /dev/md123 (root path)
 
-### How to create new RAID 1 with existing disk  
+## How to create new RAID 1 with existing disk  
 I(Xuechun) decided to have two RAID1 on / and /boot/efi respectively so that the server is still bootable without data loss if one of the root disks fails. This favorable guarantee comes with a price of series grub2 configuration (which double the admin workload). Luckily I find a "guide" here:https://www.howtoforge.com/how-to-set-up-software-raid1-on-a-running-system-incl-grub2-configuration-ubuntu-10.04. 
 
 **The first thing is to shut down the station and gets the spare SSD card physically mounted;** (don't forget the 4 tiny screws in the package and bring a screwer!)
@@ -83,7 +83,7 @@ This will take 12h++ since we are talking about 2TB... go home and relax!
 
 5. Reboot the system and hope it works
 
-### If bootloader fails and system no longer bootable (This happened twice already)  
+## If bootloader fails and system no longer bootable (This happened twice already)  
 If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
 
 If the system gets in to grub shell, there are feel limited command you can use:  
@@ -97,7 +97,7 @@ $normal
 ```
 Then you should be able to choose boot from the DGX OS. Welcome back.
 
-### Commandline tool to check SSD health and recover
+## Commandline tool to check SSD health and recover
 ```
 $lsblk
 $sudo mdadm -D /dev/md0
