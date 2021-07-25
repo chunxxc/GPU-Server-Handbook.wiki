@@ -59,8 +59,12 @@ $sudo update-grub
 $sudo update-initramfs -u
 ```
 
-4. Mount new raid and copy the old data
-This step will erase all data in the formated card
+4. Mount new raid and copy the old data  
+First, install grub on /dev/sde by
+```
+$sudo grub-install /dev/sde (the whole disk)
+```
+The next step will erase all data in the raid array/new card
 ```
 $lsblk -f (this will list all file system type in all card, which in our case is vfat and ext4)
 $sudo mkfs.vfat /dev/md1
@@ -78,6 +82,20 @@ or $sudo rsync -aAXHv --exclude={"/tmp/*","/run/*","/mnt/*","/media/*","/lost+fo
 This will take 12h++ since we are talking about 2TB... go home and relax!
 
 5. Reboot the system and hope it works
+
+### If bootloader fails and system no longer bootable (This happened twice already)  
+If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
+
+If the system gets in to grub shell, there are feel limited command you can use:  
+Use 'ls' to list all visible blocks (this will show you the md as well but do not use it). Usually, you should find (hd0,2) is the original root. Verify by display the content ```$ls (hd0,2)/``` and then you can navigate to the kernel by
+```
+$set prefix=(hd0,2)/boot/grub
+$set root=(hd0,2)
+$insmod linux
+$insmod normal
+$normal
+```
+Then you should be able to choose boot from the DGX OS. Welcome back.
 
 ### Commandline tool to check SSD health and recover
 ```
