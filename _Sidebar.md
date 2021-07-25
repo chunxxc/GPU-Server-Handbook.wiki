@@ -21,6 +21,7 @@
 
 * [Creat New User](creat_new_user)
 * [[Update the System]]
+* [[Create Raid Array and SSD Health Check]]
 * [[SSD Health Check and Failure Recover]]
 * [[Email Template]]
 * [[Admin FAQ]]
