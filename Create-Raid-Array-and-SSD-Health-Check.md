@@ -1,0 +1,102 @@
+It is software RAID on dgx-station, mainly managed by **mdadm**
+
+Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is the mirror of No1, forming two Raid 1 arraies:
+/sda1 + /sde1 -> /dev/md1  (UEFI boot path)
+/sda2 + /sde2 -> /dev/md123 (root path)
+
+### How to create new RAID 1 with existing disk  
+I(Xuechun) decided to have two RAID1 on / and /boot/efi respectively so that the server is still bootable without data loss if one of the root disks fails. This favorable guarantee comes with a price of series grub2 configuration (which double the admin workload). Luckily I find a "guide" here:https://www.howtoforge.com/how-to-set-up-software-raid1-on-a-running-system-incl-grub2-configuration-ubuntu-10.04. 
+
+**The first thing is to shut down the station and gets the spare SSD card physically mounted;** (don't forget the 4 tiny screws in the package and bring a screwer!)
+
+(current root disk /dev/sda and new disk /dev/sde)  
+1. Partition the new card. Create identical partition on /sde with /sda and set RAID type
+This step will erase all data on /sde
+```
+$lsblk (check if the new disk is here)
+$sudo sfdisk -d /dev/sda | sfdisk --force /dev/sde (copy partition)
+$sudo fdisk /dev/sde
+```
+The last line will open a dialog where press 't' to modify the partition type, then chose '1' ( and later 2) for partition index, then chose 'fd00' for RAID type. Finally, type 'w' to write the partition and exit. You can then use ```$lsblk -f``` to verify the partitions.
+2. Create RAID 1 with the pre-existing disk set as 'missing' to prevent data loss
+```
+$sudo mdadm --create /dev/md123 --level=1 --raid-devices=2 missing /dev/sde1 #(no need to use metadata=0.9)
+$sudo mdadm --create /dev/md123 --level=123 --raid-devices=2 missing /dev/sde2 #(no need to use metadata=0.9)
+$sudo mkfs.vfat /dev/md1
+$sudo mkfs.ext4 /dev/md123
+```
+Now you should see /dev/md1 and /dev/md123 existing. So update the mdadm config by
+```
+$sudo bash
+$root@dgx: mdadm --examine --scan >> /etc/mdadm/mdadm.conf 
+```
+**You might see mdadm return /dev/md/1 instead of /dev/md1, do not worry, they are just symbolic link. Their UUID should be consistent with disk-UUID. (The block/raid UUID is used in /etc/fstab)
+
+3. Reconfigure Grub2 and / mount point (DO NOT REBOOT AT THIS STEP)  
+**Backup /boot/grub/ and /boot/efi on local machine in case run into grub-rescue
+There are two grub.cfg, one is located EFI/ubuntu/grub.cfg which point to root/boot/grub/grub.cfg. So the key point is to set the new root path as /dev/md123 instead of the old /dev/sda2 (all in UUID). 
+
+For EFI grub we can just text edit it. But we can not edit the latter .cfg directly but to add menuentry through  /etc/grub.d/09_swraid1_setup (essentially any number before 10) with content:
+```
+#!/bin/sh
+exec tail -n +3 $0
+# This file provides an easy way to add custom menu entries.  Simply type the
+# menu entries you want to add after this comment.  Be careful not to change
+# the 'exec tail' line above.
+menuentry 'DGX OS Desktop GNU/Linux Raid' --class dgx --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-4383e10f-3612-417e-99c4-bcd9b160b834' {
+        recordfail
+        insmod raid
+        insmod mdraid
+        insmod ext2
+        set root='(md123)'
+        linux   /boot/vmlinuz-4.15.0-124-generic root=UUID=4383e10f-3612-417e-99c4-bcd9b160b834 ro cgroup_enable=memory swapaccount=1 rd.driver.blacklist=nouveau nouveau.modeset=0 elevator=deadline transparent_hugepage=madvise quiet splash $vt_handoff
+        initrd  /boot/initrd.img-4.15.0-124-generic
+}
+```
+And then 
+```
+$sudo update-grub
+$sudo update-initramfs -u
+```
+
+4. Mount new raid and copy the old data
+This step will erase all data in the formated card
+```
+$lsblk -f (this will list all file system type in all card, which in our case is vfat and ext4)
+$sudo mkfs.vfat /dev/md1
+$sudo mkfs.ext4 /dev/md123
+```
+Now temporally mount them and copy the pre-existing disk (remember to exclude /raid/*!) into it (use 'rsync' or 'cp' or 'dd'?)
+```
+$sudo mkdir /mnt/new_root
+$sudo mkdir /mnt/new_boot
+$sudo mount /dev/md1 /mnt/new_boot
+$sudo mount /dev/md123 /mnt/new_root
+$sudo cp -dpRx / /mnt/new_root
+or $sudo rsync -aAXHv --exclude={"/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/raid/*"} / /mnt/new_raid
+```
+This will take 12h++ since we are talking about 2TB... go home and relax!
+
+5. Reboot the system and hope it works
+
+### Commandline tool to check SSD health and recover
+```
+$lsblk
+$sudo mdadm -D /dev/md0
+```
+These two commands show useful information about the current Raid array. In rare cases, you will need to stop the raid and completely rebuild it (data will be lost if operating under Raid0)
+```
+$sudo mdadm --stop
+$sudo configure_raid_array.py -r
+```
+Most commonly, the Raid array is broken due to SSD failure. If this is the case, do not hesitate to **contact the suppliers for replacement**, Joakim will happily pay for it.
+```
+$sudo hdfparm -I /dev/*
+$sudo smartctl -a /dev/*
+$sudo hdfparm -I /dev/*
+$sudo smartctl -a /dev/*
+```
+> smartctl is also usefull to monitoring the general health status, e.g. temperature, of the SSDs.
+### Ressurect SSD with ERRORMODE firmware (ONLY IF NO WARRANTY)
+Now with SAMSUNG MZ7LM1T9HMJP-00005, if you can still communicate via SATA and it shows 'ERRORMODE' on firmware and 1Gb size(instead of 1.9Tb) from SMART data, there is a way to save the SSD but the data will be lost. Given the SSD is worth 6000+SEK, it will be useful.
+> basically it follows the guide here: https://blog.muwave.de/2019/09/samsung-ssd-resurrection/
