@@ -30,9 +30,9 @@ Now you should see /dev/md1 and /dev/md123 existing. So update the mdadm config 
 $sudo bash
 $root@dgx: mdadm --examine --scan >> /etc/mdadm/mdadm.conf 
 ```
-** Remember to vim delete duplicate enties in mdadm.conf  
-** You might see mdadm return /dev/md/1 instead of /dev/md1, do not worry, they are just symbolic link. Their UUID should be consistent with disk-UUID  
-** The block/raid UUID is used in /etc/fstab
+** Remember to vim delete duplicate enties in mdadm.conf**    
+** You might see mdadm return /dev/md/1 instead of /dev/md1, do not worry, they are just symbolic link. Their UUID should be consistent with disk-UUID**  
+** The block/raid UUID is used in /etc/fstab**
 
 3. Reconfigure Grub2 and / mount point (DO NOT REBOOT AT THIS STEP)  
 **Backup /boot/grub/ and /boot/efi on local machine in case run into grub-rescue
