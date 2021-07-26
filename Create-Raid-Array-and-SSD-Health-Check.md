@@ -31,8 +31,8 @@ $sudo bash
 $root@dgx: mdadm --examine --scan >> /etc/mdadm/mdadm.conf 
 ```
 Remember to vim delete duplicate enties in mdadm.conf  
-** a. You might see the symbolic link /dev/md/1 instead of /dev/md1. Their UUID should be consistent with disk-UUID**  
-** b. The block/raid UUID is used in /etc/fstab**
+**a. You might see the symbolic link /dev/md/1 instead of /dev/md1. Their UUID should be consistent with disk-UUID**  
+**b. The block/raid UUID is used in /etc/fstab**
 
 3. Reconfigure Grub2 and / mount point (DO NOT REBOOT AT THIS STEP)  
 **Backup /boot/grub/ and /boot/efi on local machine in case run into grub-rescue
