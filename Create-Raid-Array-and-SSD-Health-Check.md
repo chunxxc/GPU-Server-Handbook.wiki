@@ -91,8 +91,8 @@ or $sudo rsync -aAXHv --exclude={"/tmp/*","/run/*","/mnt/*","/media/*","/lost+fo
 ```
 This will take 12h++ since we are talking about 2TB... go home and relax!
 
-5. Reboot the system and hope it works
-Before ```$sudo reboot```, think hardly that you have edited fstab and grub.cfg and mdadm.conf with them existing in the new root raid already.
+5. Reboot the system and hope it works  
+**Before ```$sudo reboot```, think hardly that you have edited fstab and grub.cfg and mdadm.conf with them existing in the new root raid already.**
 
 ## If bootloader fails and system no longer bootable (This happened twice already)  
 If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
