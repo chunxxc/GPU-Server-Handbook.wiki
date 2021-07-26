@@ -30,12 +30,13 @@ Now you should see /dev/md1 and /dev/md123 existing. So update the mdadm config 
 $sudo bash
 $root@dgx: mdadm --examine --scan >> /etc/mdadm/mdadm.conf 
 ```
-Remember to vim delete duplicate enties in mdadm.conf  
-**a. You might see the symbolic link /dev/md/1 instead of /dev/md1. Their UUID should be consistent with disk-UUID**  
-**b. The block/raid UUID is used in /etc/fstab**
+! Remember to vim delete duplicate enties in mdadm.conf  
+(You might see the symbolic link /dev/md/1 instead of /dev/md1. Their UUID should be consistent with disk-UUID)  
+(The block/raid UUID is used in /etc/fstab)
 
 3. Reconfigure Grub2 and / mount point (DO NOT REBOOT AT THIS STEP)  
-**Backup /boot/grub/ and /boot/efi on local machine in case run into grub-rescue
+**Backup /boot/grub/ and /boot/efi on local machine in case run into grub-rescue**
+
 There are two grub.cfg, one is located EFI/ubuntu/grub.cfg which point to root/boot/grub/grub.cfg. So the key point is to set the new root path as /dev/md123 instead of the old /dev/sda2 (all in UUID). 
 
 For EFI grub we can just text edit it. But we can not edit the latter .cfg directly but to add menuentry through  /etc/grub.d/09_swraid1_setup (essentially any number before 10) with content:
