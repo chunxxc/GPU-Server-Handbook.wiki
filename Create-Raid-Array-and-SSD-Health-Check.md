@@ -45,7 +45,7 @@ $sudo update-initramfs -u       # Updates the existing initramfs
 
 There are two grub.cfg, one is located EFI/ubuntu/grub.cfg which point to root/boot/grub/grub.cfg. So the key point is to set the new root path as /dev/md123 instead of the old /dev/sda2 (all in UUID). 
 
-For EFI grub we can just text edit it. But we can not edit the latter .cfg directly but to add menuentry through  /etc/grub.d/09_swraid1_setup (essentially any number before 10) with content:
+For EFI grub we can just text edit it. But we can not edit the latter .cfg directly but to add menuentry through  /etc/grub.d/09_swraid1_setup (essentially any number before 10) with content (see https://wiki.gentoo.org/wiki/GRUB2/Advanced_storage for explain):
 ```
 #!/bin/sh
 exec tail -n +3 $0
