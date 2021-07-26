@@ -99,7 +99,15 @@ This will take 12h++ since we are talking about 2TB... go home and relax!
 
 5. Reboot the system and hope it works  
 **Before ```$sudo reboot```, think hardly that you have edited fstab and grub.cfg and mdadm.conf with them existing in the new root raid already.**
+It might show some weird failure warning since now it is booting from a degraded Raid array.
 
+6. Add the original disk and wait again for mdadm finish synicing  
+First, fdisk the /dev/sda to fd00 Linux Raid
+```
+$sudo mdadm --add /dev/md1 /dev/sda1
+$sudo mdadm --add /dev/md123 /dev/sda2
+```
+**! Sync root could take 5 hours but silently. Remember to monitor with ```cat /proc/mdstat``` until it is finished**
 ## If bootloader fails and system no longer bootable (This happened twice already)  
 If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
 
