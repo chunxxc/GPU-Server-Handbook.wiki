@@ -54,11 +54,17 @@ exec tail -n +3 $0
 # the 'exec tail' line above.
 menuentry 'DGX OS Desktop GNU/Linux Raid' --class dgx --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-4383e10f-3612-417e-99c4-bcd9b160b834' {
         recordfail
-        insmod raid
-        insmod mdraid
+        insmod gzio
+        insmod part_gpt
+        insmod mdraid1x
         insmod ext2
         set root='(md123)'
-        linux   /boot/vmlinuz-4.15.0-124-generic root=UUID=4383e10f-3612-417e-99c4-bcd9b160b834 ro cgroup_enable=memory swapaccount=1 rd.driver.blacklist=nouveau nouveau.modeset=0 elevator=deadline transparent_hugepage=madvise quiet splash $vt_handoff
+        if [ x$feature_platform_search_hint = xy ]; then
+                search --no-floppy --fs-uuid --set=root --hint='mduuid/e66dc590fc6bdd490b5ae2e27c468e38' 4383e10f-3612-417e-99c4-bcd9b160b834 
+        else
+                search --no-floppy --fs-uuid --set=root 4383e10f-3612-417e-99c4-bcd9b160b834
+        fi
+        linux   /boot/vmlinuz-4.15.0-124-generic domdadm root=UUID=4383e10f-3612-417e-99c4-bcd9b160b834 ro cgroup_enable=memory swapaccount=1 rd.driver.blacklist=nouveau nouveau.modeset=0 elevator=deadline transparent_hugepage=madvise quiet splash $vt_handoff
         initrd  /boot/initrd.img-4.15.0-124-generic
 }
 ```
