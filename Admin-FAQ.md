@@ -16,3 +16,5 @@ and quit with 'q'
 ```
 $sudo mount -o remount,rw /
 ```
+## Why there is a "Couldn't get size: 0x8000000000000e"?
+Because once upon a time the admin went into the Bios setting were changed to default. So it thinks of itself as a dual booting system and always wants to find the windows first. If you want to fix it you can go to BOIS again to set "Boot Device control" to UEFI and Legacy OPROM, and "Boot from Storage Devices" to UEFI only.
