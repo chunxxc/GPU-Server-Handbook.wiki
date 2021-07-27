@@ -108,6 +108,18 @@ $sudo mdadm --add /dev/md1 /dev/sda1
 $sudo mdadm --add /dev/md123 /dev/sda2
 ```
 **! Sync root could take 5 hours but silently. Remember to monitor with ```cat /proc/mdstat``` until it is finished**
+
+Finally, you can finish the root raid1 setup by deleting the 09_swraid1_setup and run 
+```
+$sudo update-grub
+$sudo update-initramfs -u
+$sudo reboot
+```
+To avoid the waiting time when grub asks you to choose the customized Linux section (since now the default is raid1).
+
+7. Verify the Raid1 safe-boot system
+
+
 ## If bootloader fails and system no longer bootable (This happened twice already)  
 If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
 
