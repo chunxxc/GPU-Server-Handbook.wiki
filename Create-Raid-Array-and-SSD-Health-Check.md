@@ -68,7 +68,7 @@ menuentry 'DGX OS Desktop GNU/Linux Raid' --class dgx --class gnu-linux --class 
         initrd  /boot/initrd.img-4.15.0-124-generic
 }
 ```
-where the 'mduuid/...' and 'fs_uuid' can be find by ```$sudo grub-probe -d /dev/md123 -t bios_hints(or fs_uuid)```
+where the 'mduuid/...' and 'fs_uuid' can be find by ```$sudo grub-probe -d /dev/md123 -t bios_hints(or fs_uuid)```   
 And then 
 ```
 $sudo update-grub
