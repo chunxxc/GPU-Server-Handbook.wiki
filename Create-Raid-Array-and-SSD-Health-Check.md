@@ -1,8 +1,8 @@
 It is software RAID on dgx-station, mainly managed by **mdadm**
 
-Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is settled as the mirror of No1:
-/sda1 <=> /sde1  (UEFI boot path)
-/sda2 + /sde2 -> /dev/md123 (root path)
+Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is settled as the mirror of No1:  
+/sda1 <=> /sde1  (UEFI boot path)  
+/sda2 + /sde2 -> /dev/md123 (root path)  
 /sdb + /sdc + /sdd -> /dev/md0 (raid storage)
 
 ## How to create new RAID 1 with existing disk  
