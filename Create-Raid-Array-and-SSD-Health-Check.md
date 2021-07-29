@@ -110,6 +110,7 @@ $sudo reboot
 To avoid the waiting time when grub asks you to choose the customized Linux section (since now the default is raid1).
 
 7. Add new entry to the boot chain
+Copy /dev/sda1 to /dev/sde1  
 Check the current boot entries and then add /dev/sde as new entry "ubuntu2"
 ```
 $efibootmgr -v
