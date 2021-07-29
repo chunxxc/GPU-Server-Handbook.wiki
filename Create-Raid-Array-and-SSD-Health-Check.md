@@ -118,6 +118,8 @@ $sudo efibootmgr -c -d /dev/sde -p 1 -L "ubuntu2" -l \\EFI\\ubuntu\\grubx64.efi
 ```
 Then you can modify the boot order as you wish. 
 
+! Somehow the new netries always disappear... need to check next time.
+
 ## If bootloader fails and system no longer bootable (This happened twice already)  
 If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
 
