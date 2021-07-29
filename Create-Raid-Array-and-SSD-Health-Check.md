@@ -1,38 +1,37 @@
 It is software RAID on dgx-station, mainly managed by **mdadm**
 
-Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is the mirror of No1, forming two Raid 1 arraies:
-/sda1 + /sde1 -> /dev/md1  (UEFI boot path)
+Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is settled as the mirror of No1:
+/sda1 <=> /sde1  (UEFI boot path)
 /sda2 + /sde2 -> /dev/md123 (root path)
+/sdb + /sdc + /sdd -> /dev/md0 (raid storage)
 
 ## How to create new RAID 1 with existing disk  
-I(Xuechun) decided to have two RAID1 on / and /boot/efi respectively so that the server is still bootable without data loss if one of the root disks fails. This favorable guarantee comes with a price of series grub2 configuration (which double the admin workload). Luckily I find a "guide" here:https://www.howtoforge.com/how-to-set-up-software-raid1-on-a-running-system-incl-grub2-configuration-ubuntu-10.04. 
+I(Xuechun) decided to have one RAID1 on / and two identical EFI boot sections so that the server is still bootable without data loss if one of the root disks fails. This favorable guarantee comes with a price of series grub2 configuration (which double the admin workload). Luckily I find some "guides" here:https://www.howtoforge.com/how-to-set-up-software-raid1-on-a-running-system-incl-grub2-configuration-ubuntu-10.04. and https://askubuntu.com/questions/1066028/install-ubuntu-18-04-desktop-with-raid-1-and-lvm-on-machine-with-uefi-bios/
 
 **The first thing is to shut down the station and gets the spare SSD card physically mounted;** (don't forget the 4 tiny screws in the package and bring a screwer!)
 
 (current root disk /dev/sda and new disk /dev/sde)  
-1. Partition the new card. Create identical partition on /sde with /sda and set RAID type
+1. Partition the new card. Create identical partition on /sde with /sda and set EFI,RAID type
 This step will erase all data on /sde
 ```
 $lsblk (check if the new disk is here)
 $sudo sfdisk -d /dev/sda | sfdisk --force /dev/sde (copy partition)
 $sudo fdisk /dev/sde
 ```
-The last line will open a dialog where press 't' to modify the partition type, then chose '1' ( and later 2) for partition index, then chose 'fd00' for RAID type. Finally, type 'w' to write the partition and exit. You can then use ```$lsblk -f``` to verify the partitions.
+The last line usually is not needed. But anyway, it will open a dialog where press 't' to modify the partition type, then chose '1' ( and later 2) for partition index, then chose 1 for EFI type (later 'fd00' for RAID type). Finally, type 'w' to write the partition and exit. You can then use ```$lsblk -f``` to verify the partitions.
 2. Create RAID 1 with the pre-existing disk set as 'missing' to prevent data loss
 ```
-$sudo mdadm --create /dev/md123 --level=1 --raid-devices=2 missing /dev/sde1 #(no need to use metadata=0.9)
 $sudo mdadm --create /dev/md123 --level=123 --raid-devices=2 missing /dev/sde2 #(no need to use metadata=0.9)
-$sudo mkfs.vfat /dev/md1
 $sudo mkfs.ext4 /dev/md123
 ```
-Now you should see /dev/md1 and /dev/md123 existing. So update the mdadm config by
+Now you should see /dev/md123 existing. So update the mdadm config by
 ```
 $sudo bash
 $root@dgx: mdadm --examine --scan >> /etc/mdadm/mdadm.conf 
 $^D
 ```
 ! Remember to vim delete duplicate enties in mdadm.conf  
-(You might see the symbolic link /dev/md/1 instead of /dev/md1. Their UUID should be consistent with disk-UUID)  
+(You might see the symbolic link /dev/md/123 instead of /dev/md123. Their UUID should be consistent with disk-UUID)  
 (The block/raid UUID is used in /etc/fstab)  
 To make sure every raid is assembled at boot time, you probably will need:
 ``` 
@@ -76,24 +75,18 @@ $sudo update-initramfs -u
 ```
 
 4. Mount new raid and copy the old data  
-First, install grub on /dev/sde by
-```
-$sudo grub-install /dev/sde (the whole disk)
-```
 The next step will erase all data in the raid array/new card
 ```
 $lsblk -f (this will list all file system type in all card, which in our case is vfat and ext4)
-$sudo mkfs.vfat /dev/md1
+$sudo mkfs.vfat /dev/sde1
 $sudo mkfs.ext4 /dev/md123
 ```
 Now temporally mount them and copy the pre-existing disk (remember to exclude /raid/*!) into it (use 'rsync' or 'cp' or 'dd'?)
 ```
 $sudo mkdir /mnt/new_root
-$sudo mkdir /mnt/new_boot
-$sudo mount /dev/md1 /mnt/new_boot
 $sudo mount /dev/md123 /mnt/new_root
 $sudo cp -dpRx / /mnt/new_root
-or $sudo rsync -aAXHv --exclude={"/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/raid/*"} / /mnt/new_raid
+or $sudo rsync -aAXHv --exclude={"/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/raid/*"} / /mnt/new_root
 ```
 This will take 12h++ since we are talking about 2TB... go home and relax!
 
@@ -102,9 +95,8 @@ This will take 12h++ since we are talking about 2TB... go home and relax!
 It might show some weird failure warning since now it is booting from a degraded Raid array.
 
 6. Add the original disk and wait again for mdadm finish synicing  
-First, fdisk the /dev/sda to fd00 Linux Raid
+First, fdisk the /dev/sda2 to fd00 Linux Raid, then  
 ```
-$sudo mdadm --add /dev/md1 /dev/sda1
 $sudo mdadm --add /dev/md123 /dev/sda2
 ```
 **! Sync root could take 5 hours but silently. Remember to monitor with ```cat /proc/mdstat``` until it is finished**
@@ -117,8 +109,13 @@ $sudo reboot
 ```
 To avoid the waiting time when grub asks you to choose the customized Linux section (since now the default is raid1).
 
-7. Verify the Raid1 safe-boot system
-
+7. Add new entry to the boot chain
+Check the current boot entries and then add /dev/sde as new entry "ubuntu2"
+```
+$efibootmgr -v
+$sudo efibootmgr -c -d /dev/sde -p 1 -L "ubuntu2" -l \\EFI\\ubuntu\\grubx64.efi
+```
+Then you can modify the boot order as you wish. 
 
 ## If bootloader fails and system no longer bootable (This happened twice already)  
 If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
