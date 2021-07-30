@@ -27,7 +27,7 @@ $sudo apt-get update # this update the view of the system software manager
 $sudo apt full-upgrade
 $sudo apt autoremove # remove the leftovers
 ```
-## Install new CUDA Toolkit 
+## Install new CUDA Toolkit (if not auto installed)
 Follow this https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal
 - remember to change the ENV path in /etc/bash.bashrc:
 ```
@@ -50,7 +50,8 @@ sudo add-apt-repository ppa:deadsnakes/ppa # alternative ppa that has newest lib
 sudo apt-get install pythonX.Y,pythonX.Y-dev,pythonX.Y-venv # the old version still exist, they are all at /usr/bin/python*
 sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/pythonX.Y N # add the python as one alternative
 ```
-:exclamation:  CAUSION! There can only be one pip in the system! Do not try to install python pip3, which means: DO NOT $pip install --upgrade pip!
+:exclamation:  CAUSION! There can only be one pip in the system! Do not try to install python pip3, which means: DO NOT $pip install --upgrade pip!  
+However, often the new Python can not be found through apt. Just install them from source. It is very easy with some online guides.
 ```
 sudo update-alternatives --config python3 # set prior for which python to use when hit "python3"
 ```
