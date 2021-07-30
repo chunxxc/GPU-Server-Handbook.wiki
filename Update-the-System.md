@@ -3,7 +3,7 @@ Nvidia driver - CUDA/cuDNN  (https://www.nvidia.com/Download/index.aspx there ca
 CUDA/cuDNN - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux  )  
 Ubuntu - DGX OS - Python
 
-## Update system package manager
+## Update system package manager (around 10 min)
 ```
 sudo apt update #run system manager
 sudo apt full-upgrade -s #this will print out all possible updates. Updates should happen when they include security and cuda
