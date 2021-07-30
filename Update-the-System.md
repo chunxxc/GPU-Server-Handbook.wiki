@@ -40,11 +40,11 @@ then do:
 ```
 source /etc/bash.bashrc
 ```
-for cuDNN: https://developer.nvidia.com/rdp/cudnn-download (need register account and use the general linux tar file) and follow:https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html
-:safety_pin:   
+for cuDNN: https://developer.nvidia.com/rdp/cudnn-download (need register account and use the general linux tar file) and follow:https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html (never mind to verify, it will get verified by tensorflow)
+
 sometimes it is also good to check if the dgx-os-system has any valueable updates https://docs.nvidia.com/dgx/dgx-os-desktop-release-notes/index.html (But careful with major update since it usually are associated with Ubuntu update e.g. dgx os 5 <-> Ubuntu 20; dgx os 4 <-> ubuntu 18)
 ## Update python
-:exclamation:  Just forget about TF 1.X.
+
 ```
 sudo add-apt-repository ppa:deadsnakes/ppa # alternative ppa that has newest libs
 sudo apt-get install pythonX.Y,pythonX.Y-dev,pythonX.Y-venv # the old version still exist, they are all at /usr/bin/python*
@@ -61,7 +61,7 @@ $sudo update-alternatives --config python3 # set prior for which python to use w
 sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /usr/lib/python3/dist-packages/apt_pkg.so
 ```
 ## Now tensorflow
-
+:exclamation:  Just forget about TF 1.X.  
 Download the Bazel source and bootstrap it on the server in local user libs (do not sudo) follow this:https://docs.bazel.build/versions/master/install-compile-source.html#download-distfile
 
 then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
@@ -71,6 +71,7 @@ then follow here:https://www.tensorflow.org/install/source (but be aware: all co
 * ROCM: no
 * TensorRT: NO
 * use clang as CUDA compiler: No  
+
 **when bazel build, forget [--config=option], it is there for nothing**
 ### Up to now 4 hours has past, leave it overnight for Bazel to work.
 
