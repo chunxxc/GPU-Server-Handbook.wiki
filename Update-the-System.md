@@ -1,5 +1,5 @@
 ### To decide on a software update, you need to check the compatibility of  
-Nvidia driver - CUDA/cuDNN  (https://www.nvidia.com/Download/index.aspx there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)
+Nvidia driver - CUDA/cuDNN  (https://www.nvidia.com/Download/index.aspx there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)  
 CUDA/cuDNN - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux  )  
 Ubuntu - DGX OS - Python
 
