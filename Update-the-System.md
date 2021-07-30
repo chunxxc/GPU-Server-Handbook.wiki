@@ -1,4 +1,8 @@
-### All in all, can follow this guide: https://towardsdatascience.com/build-and-setup-your-own-deep-learning-server-from-scratch-e771dacaa252
+### To decide on a software update, you need to check the compatibility of  
+Nvidia driver - CUDA/cuDNN  (https://www.nvidia.com/Download/index.aspx there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)
+CUDA/cuDNN - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux  )  
+Ubuntu - DGX OS - Python
+
 ## Update system package manager
 ```
 sudo apt update #run system manager
