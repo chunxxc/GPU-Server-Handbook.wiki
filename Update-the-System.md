@@ -28,7 +28,7 @@ $sudo apt full-upgrade
 $sudo apt autoremove # remove the leftovers
 ```
 ## Install new CUDA Toolkit (nvidia-smi gives wrong CUDA version)
-Follow this https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal
+Follow this (better to go with run file)  https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal
 - remember to change the ENV path in /etc/bash.bashrc:
 ```
 export LD_LIBRARY_PATH=/usr/local/cuda-11.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}:/usr/local/cuda-11.0/extras/CUPTI/lib64
