@@ -2,8 +2,8 @@
 **The Nvidia products (Driver-CUDA-cuDNN) often go hand-in-hand**  
 Nvidia driver + CUDA + cuDNN  (https://www.nvidia.com/Download/index.aspx https://docs.nvidia.com/deploy/cuda-compatibility/index.html#default-to-minor-version (there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)  
 Nvidia - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux https://pytorch.org/get-started/locally/ They are the real restrictions)  
-Ubuntu - DGX OS - Python (
-
+Ubuntu - DGX OS - Python (can set lower version python as OS default)  
+Bazel does not support Ubuntu 20 ??
 ## Update system package manager (around 10 min)
 ```
 sudo apt update #run system manager
