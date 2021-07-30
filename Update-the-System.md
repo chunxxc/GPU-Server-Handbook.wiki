@@ -53,8 +53,9 @@ sudo update-alternatives --install /usr/bin/python3 python3 /usr(/local)/bin/pyt
 :exclamation:  CAUSION! There can only be one pip in the system! Do not try to install python pip3, which means: DO NOT $pip install --upgrade pip!  
 However, often the new Python can not be found through apt. Just install them from source. It is very easy with some online guides.
 ```
-sudo update-alternatives --config python3 # set prior for which python to use when hit "python3"
+$sudo update-alternatives --config python3 # set prior for which python to use when hit "python3"
 ```
+**For Ubuntu 18 we should use python3.7 as OS default**  
 - if the above makes the apt_pkg module missing, do 
 ```
 sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /usr/lib/python3/dist-packages/apt_pkg.so
