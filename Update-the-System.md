@@ -13,14 +13,13 @@ sudo apt full-upgrade
 > after updating the system, a reboot is usually needed to let the driver and CUDA happily marry again
 ## Update Nvidia-driver 
 ```
-apt search nvidia-driver # search for available driver version and take a look into nvidia to see what your card support:https://www.nvidia.com/Download/index.aspx?lang=en-us
-sudo apt-get purge nvidia*
-sudo add-apt-repository ppa:graphics-drivers #use it if you can not see the newest driver
-sudo apt-get update
-sudo apt-get install nvidia-XXX
+$apt search nvidia-driver # search for available driver version and take a look into nvidia to see what your card support:https://www.nvidia.com/Download/index.aspx?lang=en-us
+$sudo apt-get purge nvidia* # actually not recommanded to do so ( it attempts to erase raid0 too)
+$sudo add-apt-repository ppa:graphics-drivers #use it if you can not see the newest driver
+$sudo apt-get install nvidia-XXX
+$sudo apt-get update
 ```
-> perhaps a reboot is needed again
-- test nvidia-smi should now work agian
+> perhaps a reboot is needed to get nvidia-smi working agian
 ## Sudo apt upgrade again
 - perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well. But be carefull as in dgx-OS 4.6 the nvsm is only working with python3.6
 ```
