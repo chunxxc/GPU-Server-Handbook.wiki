@@ -44,11 +44,11 @@ for cuDNN: https://developer.nvidia.com/rdp/cudnn-download (need register accoun
 :safety_pin:   
 sometimes it is also good to check if the dgx-os-system has any valueable updates https://docs.nvidia.com/dgx/dgx-os-desktop-release-notes/index.html (But careful with major update since it usually are associated with Ubuntu update e.g. dgx os 5 <-> Ubuntu 20; dgx os 4 <-> ubuntu 18)
 ## Update python
-:exclamation:  CAUSION! Carefully check what Tensorflow supports which python version, sometime the old TF 1.X don't work the newest python!
+:exclamation:  Just forget about TF 1.X.
 ```
 sudo add-apt-repository ppa:deadsnakes/ppa # alternative ppa that has newest libs
 sudo apt-get install pythonX.Y,pythonX.Y-dev,pythonX.Y-venv # the old version still exist, they are all at /usr/bin/python*
-sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/pythonX.Y N # add the python as one alternative
+sudo update-alternatives --install /usr/bin/python3 python3 /usr(/local)/bin/pythonX.Y N # add the python as one alternative
 ```
 :exclamation:  CAUSION! There can only be one pip in the system! Do not try to install python pip3, which means: DO NOT $pip install --upgrade pip!  
 However, often the new Python can not be found through apt. Just install them from source. It is very easy with some online guides.
