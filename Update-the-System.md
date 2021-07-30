@@ -37,7 +37,8 @@ then do:
 source /etc/bash.bashrc
 ```
 for cuDNN: https://developer.nvidia.com/rdp/cudnn-download (need register account and use the general linux tar file) and follow:https://docs.nvidia.com/deeplearning/cudnn/install-guide/index.html
-:safety_pin: sometimes it is also good to check if the dgx-os-system has any valueable updates https://docs.nvidia.com/dgx/dgx-os-desktop-release-notes/index.html
+:safety_pin:   
+sometimes it is also good to check if the dgx-os-system has any valueable updates https://docs.nvidia.com/dgx/dgx-os-desktop-release-notes/index.html (But careful with major update since it usually are associated with Ubuntu update e.g. dgx os 5 <-> Ubuntu 20; dgx os 4 <-> ubuntu 18)
 ## Update python
 :exclamation:  CAUSION! Carefully check what Tensorflow supports which python version, sometime the old TF 1.X don't work the newest python!
 ```
