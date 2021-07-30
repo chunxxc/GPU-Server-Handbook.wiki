@@ -70,7 +70,7 @@ then follow here:https://www.tensorflow.org/install/source (but be aware: all co
 * ComeputeCPP: No
 * ROCM: no
 * TensorRT: NO
-* use clang as CUDA compiler: No
+* use clang as CUDA compiler: No  
 **when bazel build, forget [--config=option], it is there for nothing**
 ### Up to now 4 hours has past, leave it overnight for Bazel to work.
 
