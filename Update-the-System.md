@@ -1,8 +1,8 @@
 ### To decide on a software update, you need to check the compatibility
 **The Nvidia products (Driver-CUDA-cuDNN) often go hand-in-hand**  
 Nvidia driver + CUDA + cuDNN  (https://www.nvidia.com/Download/index.aspx https://docs.nvidia.com/deploy/cuda-compatibility/index.html#default-to-minor-version (there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)  
-Nvidia - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux This one gives the restrictions)  
-Ubuntu - DGX OS - Python
+Nvidia - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux https://pytorch.org/get-started/locally/ They are the real restrictions)  
+Ubuntu - DGX OS - Python (
 
 ## Update system package manager (around 10 min)
 ```
