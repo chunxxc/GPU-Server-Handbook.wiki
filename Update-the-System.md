@@ -63,8 +63,8 @@ sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /
 ## Now tensorflow
 :exclamation:  Build from source to enable customized C++ operation with the **correct GCC**. Also just forget about TF 1.X.  
 Check here for version support https://www.tensorflow.org/install/source#gpu  
-Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/versions/4.1.0/install-compile-source.html#bootstrap-bazel  
-**Do not use installer for Bazel**
+
+Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/versions/4.1.0/install-compile-source.html#bootstrap-bazel **Do not use installer for Bazel**
 
 **Download a clean git repo tensorflow** then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
 ./configure: 
@@ -78,7 +78,7 @@ Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/ve
 ```
 $.../output/bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
 ```
-If you have conda local installed cuda related pkg (cudatoolkit/magma-cuda), which confuses the PATH, comment out conda PATH entry at your ~/.bashrc, then better to log out and log in again and check your path with ```$echo "$PATH"```  
+If you have conda local installed cuda related pkg (cudatoolkit/magma-cuda), which confuses the PATH, perhapd you will need to comment out conda PATH entry at your ~/.bashrc, then better to log out and log in again and check your path with ```$echo "$PATH"```  
 ### Up to now 4 hours has past, leave it overnight for Bazel to work.
 
 `sudo pip build` the package and things be good to go!
