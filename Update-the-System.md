@@ -62,7 +62,7 @@ sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /
 ```
 ## Now tensorflow
 :exclamation:  Just forget about TF 1.X.  
-Download the Bazel binary installer and install it locally with --user option
+Download the Bazel binary installer and install it locally with --user option, and do not forget to ```$source /home/chunx/.bazel/bin/bazel-complete.bash``` to avoid "C++ compilation of rule '@nccl_archive//:device_lib' failed (Exit 1)".
 
 then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
 ./configure: 
@@ -72,8 +72,11 @@ then follow here:https://www.tensorflow.org/install/source (but be aware: all co
 * TensorRT: NO
 * use clang as CUDA compiler: No  
 
-**Don't forget checkout master/branch and git pull**  
-**when bazel build, forget [--config=option], it is there for nothing**
+**Download a clean git repo tensorflow**  
+**when bazel build, forget [--config=option], it is there for nothing, add --verbose_failures to expand error infos**  
+```
+bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
+```
 ### Up to now 4 hours has past, leave it overnight for Bazel to work.
 
 `sudo pip build` the package and things be good to go!
