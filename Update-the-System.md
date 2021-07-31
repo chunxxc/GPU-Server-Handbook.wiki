@@ -72,7 +72,7 @@ then follow here:https://www.tensorflow.org/install/source (but be aware: all co
 * TensorRT: NO
 * use clang as CUDA compiler: No  
 
-**Don't forget checkout master and git pull**  
+**Don't forget checkout master/branch and git pull**  
 **when bazel build, forget [--config=option], it is there for nothing**
 ### Up to now 4 hours has past, leave it overnight for Bazel to work.
 
