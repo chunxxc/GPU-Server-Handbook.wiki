@@ -63,7 +63,7 @@ sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /
 ## Now tensorflow
 :exclamation:  Build from source to enable customized C++ operation with the **correct GCC**. Also just forget about TF 1.X.  
 Check here for version support https://www.tensorflow.org/install/source#gpu  
-Download the Bazel binary installer and install it locally with --user option, and do not forget to ```$source /home/chunx/.bazel/bin/bazel-complete.bash``` to avoid "C++ compilation of rule '@nccl_archive//:device_lib' failed (Exit 1)".
+Download the Bazel binary installer and install it locally with --user option, and do not forget to ```$source /home/chunx/.bazel/bin/bazel-complete.bash```
 
 **Download a clean git repo tensorflow** then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
 ./configure: 
@@ -74,6 +74,7 @@ Download the Bazel binary installer and install it locally with --user option, a
 * use clang as CUDA compiler: No  
 
 **when bazel build, forget [--config=option], it is there for nothing, add --verbose_failures to expand error infos**  
+**If you have conda local installed cudatoolkit, remember to remove it**  
 ```
 bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
 ```
