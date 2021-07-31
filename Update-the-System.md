@@ -74,10 +74,10 @@ Download the Bazel binary installer and install it locally with --user option, a
 * use clang as CUDA compiler: No  
 
 **when bazel build, forget [--config=option], it is there for nothing, add --verbose_failures to expand error infos**  
-**If you have conda local installed cuda related pkg (cudatoolkit/magma-cuda), remember to remove it, or comment out its PATH entry at your ~/.bashrc**  
 ```
-bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
+$bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
 ```
+If you have conda local installed cuda related pkg (cudatoolkit/magma-cuda), which confuses the PATH, comment out conda PATH entry at your ~/.bashrc, then better to log out and log in again and check your path with ```$echo "$PATH"```  
 ### Up to now 4 hours has past, leave it overnight for Bazel to work.
 
 `sudo pip build` the package and things be good to go!
