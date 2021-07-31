@@ -79,9 +79,10 @@ Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/ve
 $.../output/bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
 ```
 If you have conda local installed cuda related pkg (cudatoolkit/magma-cuda), which confuses the PATH, perhapd you will need to comment out conda PATH entry at your ~/.bashrc, then better to log out and log in again and check your path with ```$echo "$PATH"```  
-### Up to now 4 hours has past, leave it overnight for Bazel to work.
 
-`sudo pip build` the package and things be good to go!
+This will take some hours, leave it overnight for Bazel to work.
+
+```$sudo pip3 build``` the package and things be good to go!
 ## Check Tensorflow with none admin user account
 check if Tensorflow is using GPU with 
 - tf 2
