@@ -61,7 +61,7 @@ $sudo update-alternatives --config python3 # set prior for which python to use w
 sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /usr/lib/python3/dist-packages/apt_pkg.so
 ```
 ## Now tensorflow
-:exclamation:  Just forget about TF 1.X.  
+:exclamation:  Build from source to enable customized C++ operation with the **correct GCC**. Also just forget about TF 1.X.  
 Check here for version support https://www.tensorflow.org/install/source#gpu  
 Download the Bazel binary installer and install it locally with --user option, and do not forget to ```$source /home/chunx/.bazel/bin/bazel-complete.bash``` to avoid "C++ compilation of rule '@nccl_archive//:device_lib' failed (Exit 1)".
 
