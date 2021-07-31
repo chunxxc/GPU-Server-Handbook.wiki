@@ -62,6 +62,7 @@ sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /
 ```
 ## Now tensorflow
 :exclamation:  Just forget about TF 1.X.  
+Check here for version support https://www.tensorflow.org/install/source#gpu  
 Download the Bazel binary installer and install it locally with --user option, and do not forget to ```$source /home/chunx/.bazel/bin/bazel-complete.bash``` to avoid "C++ compilation of rule '@nccl_archive//:device_lib' failed (Exit 1)".
 
 then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
