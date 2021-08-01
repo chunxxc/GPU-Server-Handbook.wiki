@@ -91,19 +91,8 @@ a = tf.constant([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
 b = tf.constant([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
 c = tf.matmul(a, b)
 ```
-- tf 1
-```
-sess = tf.Session(config=tf.ConfigProto(log_device_placement=True))
-a = tf.constant([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
-b = tf.constant([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
-c = tf.matmul(a, b)
-with tf.Session() as sess:                                                                            │
-   print (sess.run(c))
-```
 > mind the two setting TF_FORCE_GPU_ALLOW_GROWTH=true and TF_CPP_MIN_LOG_LEVEL=3, see if they still works
 
-### And it is not done yet
-A good administrator will also prepare the TensorFlow 1.x package as an alternative choice for the users (:cat2:  but I am not a good admin)
 ## Update PyTorch
 > It pretty straight forward (no), just take LOOOOG time
 
