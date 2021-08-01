@@ -1,5 +1,5 @@
 ## Python
-Python 3.7 is selected as the prior when type ```python3``` on server, while python3.6 is still an alternative but need to use ```python3.6```. Just type ```python``` will give you an out-of-date python2.7 session.
+Python 3.7 is selected as the prior when type ```python3``` on server, while python3.6, python3.8 and python3.9 is still an alternative but need to trigger by ```$pythonX.Y``` (Tensorflow and Pytorch are installed only for default python3). Just type ```python``` will give you an out-of-date python2.7 session.
 
 ### Use virtual environment
 Using a virtual environment is a win-win solution for server users and to parallel multiple projects as it isolates project-oriented python dependencies. The two most popular ways to create such env are:
