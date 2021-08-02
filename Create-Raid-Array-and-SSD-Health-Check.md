@@ -11,15 +11,15 @@ Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the
 **The first thing is to shut down the station and gets the spare SSD card physically mounted;** (don't forget the 4 tiny screws in the package and bring a screwer!)
 
 (current root disk /dev/sda and new disk /dev/sde)  
-1. Partition the new card. Create identical partition on /sde with /sda and set EFI,RAID type
-This step will erase all data on /sde
+### 1. Partition the new card. Create identical partition on /sde with /sda and set EFI,RAID type  
+> This step will erase all data on /sde
 ```
 $lsblk (check if the new disk is here)
 $sudo sfdisk -d /dev/sda | sfdisk --force /dev/sde (copy partition)
 $sudo fdisk /dev/sde
 ```
 The last line usually is not needed. But anyway, it will open a dialog where press 't' to modify the partition type, then chose '1' ( and later 2) for partition index, then chose 1 for EFI type (later 'fd00' for RAID type). Finally, type 'w' to write the partition and exit. You can then use ```$lsblk -f``` to verify the partitions.
-2. Create RAID 1 with the pre-existing disk set as 'missing' to prevent data loss
+### 2. Create RAID 1 with the pre-existing disk set as 'missing' to prevent data loss
 ```
 $sudo mdadm --create /dev/md123 --level=123 --raid-devices=2 missing /dev/sde2 #(no need to use metadata=0.9)
 $sudo mkfs.ext4 /dev/md123
@@ -30,16 +30,16 @@ $sudo bash
 $root@dgx: mdadm --examine --scan >> /etc/mdadm/mdadm.conf 
 $^D
 ```
-! Remember to vim delete duplicate enties in mdadm.conf  
-(You might see the symbolic link /dev/md/123 instead of /dev/md123. Their UUID should be consistent with disk-UUID)  
-(The block/raid UUID is used in /etc/fstab)  
+**Remember to vim delete duplicate enties in mdadm.conf**  
+> You might see the symbolic link /dev/md/123 instead of /dev/md123. Their UUID should be consistent with disk-UUID
+> The block/raid UUID is used in /etc/fstab
 To make sure every raid is assembled at boot time, you probably will need:
 ``` 
 $sudo dpkg-reconfigure mdadm    # Choose "all" disks to start at boot
 $sudo update-initramfs -u       # Updates the existing initramfs
 ```
 
-3. Reconfigure Grub2 and / mount point (DO NOT REBOOT AT THIS STEP)  
+### 3. Reconfigure Grub2 and / mount point (DO NOT REBOOT AT THIS STEP)  
 **Backup /boot/grub/ and /boot/efi on local machine in case run into grub-rescue**
 
 There are two grub.cfg, one is located EFI/ubuntu/grub.cfg which point to root/boot/grub/grub.cfg. So the key point is to set the new root path as /dev/md123 instead of the old /dev/sda2 (all in UUID). 
@@ -74,8 +74,8 @@ $sudo update-grub
 $sudo update-initramfs -u
 ```
 
-4. Mount new raid and copy the old data  
-The next step will erase all data in the raid array/new card
+### 4. Mount new raid and copy the old data  
+> The next step will erase all data in the raid array/new card
 ```
 $lsblk -f (this will list all file system type in all card, which in our case is vfat and ext4)
 $sudo mkfs.vfat /dev/sde1
@@ -88,18 +88,18 @@ $sudo mount /dev/md123 /mnt/new_root
 $sudo cp -dpRx / /mnt/new_root
 or $sudo rsync -aAXHv --exclude={"/tmp/*","/run/*","/mnt/*","/media/*","/lost+found","/raid/*"} / /mnt/new_root
 ```
-This will take 12h++ since we are talking about 2TB... go home and relax!
+- This will take 12h++ since we are talking about 2TB... go home and relax!
 
-5. Reboot the system and hope it works  
+### 5. Reboot the system and hope it works  
 **Before ```$sudo reboot```, think hardly that you have edited fstab and grub.cfg and mdadm.conf with them existing in the new root raid already.**
 It might show some weird failure warning since now it is booting from a degraded Raid array.
 
-6. Add the original disk and wait again for mdadm finish synicing  
+### 6. Add the original disk and wait again for mdadm finish synicing  
 First, fdisk the /dev/sda2 to fd00 Linux Raid, then  
 ```
 $sudo mdadm --add /dev/md123 /dev/sda2
 ```
-**! Sync root could take 5 hours but silently. Remember to monitor with ```cat /proc/mdstat``` until it is finished**
+- **! Sync root could take 5 hours but silently. Remember to monitor with ```cat /proc/mdstat``` until it is finished**
 
 Finally, you can finish the root raid1 setup by deleting the 09_swraid1_setup and run 
 ```
@@ -109,7 +109,7 @@ $sudo reboot
 ```
 To avoid the waiting time when grub asks you to choose the customized Linux section (since now the default is raid1).
 
-7. Add new entry to the boot chain
+### 7. Add new entry to the boot chain
 Copy /dev/sda1 to /dev/sde1  
 Check the current boot entries and then add /dev/sde as new entry "ubuntu2"
 ```
@@ -118,7 +118,7 @@ $sudo efibootmgr -c -d /dev/sde -p 1 -L "ubuntu2" -l \\EFI\\ubuntu\\grubx64.efi
 ```
 Then you can modify the boot order as you wish. 
 
-! Somehow the new netries always disappear... need to check next time.
+> Somehow the new netries always disappear... need to check next time.
 
 ## If bootloader fails and system no longer bootable (This happened twice already)  
 If the system gets into the BIOS, this means grub is not properly installed. Use a usb-linux-drive (yes, a good admin should always have a spare linux-drive) to boot from and then properly install the grub (since the UUID will change you will probably need to run the grub shell anyway).
