@@ -1,12 +1,12 @@
-It is software RAID on dgx-station, mainly managed by **mdadm**
+> It is software RAID on dgx-station, mainly managed by **mdadm**
 
 Currently, there are 5 identical SSDs on the dgx-station, among which No1 is the OS disk (/ and /boot/efi), cards No2-4 the storage disk (/raid). The later 3 cards form a Raid-0 array (/dev/md0). Card No5 is settled as the mirror of No1:  
-/sda1 <=> /sde1  (UEFI boot path)  
-/sda2 + /sde2 -> /dev/md123 (root path)  
-/sdb + /sdc + /sdd -> /dev/md0 (raid storage)
+- /sda1 <=> /sde1  (UEFI boot path)  
+- /sda2 + /sde2 -> /dev/md123 (root path)  
+- /sdb + /sdc + /sdd -> /dev/md0 (raid storage)
 
 ## How to create new RAID 1 with existing disk  
-I(Xuechun) decided to have one RAID1 on / and two identical EFI boot sections so that the server is still bootable without data loss if one of the root disks fails. This favorable guarantee comes with a price of series grub2 configuration (which double the admin workload). Luckily I find some "guides" here:https://www.howtoforge.com/how-to-set-up-software-raid1-on-a-running-system-incl-grub2-configuration-ubuntu-10.04. and https://askubuntu.com/questions/1066028/install-ubuntu-18-04-desktop-with-raid-1-and-lvm-on-machine-with-uefi-bios/
+> I(Xuechun) decided to have one RAID1 on / and two identical EFI boot sections so that the server is still bootable without data loss if one of the root disks fails. This favorable guarantee comes with a price of series grub2 configuration (which double the admin workload). Luckily I find some "guides" here:https://www.howtoforge.com/how-to-set-up-software-raid1-on-a-running-system-incl-grub2-configuration-ubuntu-10.04. and https://askubuntu.com/questions/1066028/install-ubuntu-18-04-desktop-with-raid-1-and-lvm-on-machine-with-uefi-bios/
 
 **The first thing is to shut down the station and gets the spare SSD card physically mounted;** (don't forget the 4 tiny screws in the package and bring a screwer!)
 
