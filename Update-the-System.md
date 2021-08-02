@@ -10,7 +10,7 @@ sudo apt update #run system manager
 sudo apt full-upgrade -s #this will print out all possible updates. Updates should happen when they include security and cuda
 sudo apt full-upgrade 
 ```
-> after updating the system, a reboot is usually needed to let the driver and CUDA happily marry again
+> after updating the system, a reboot is usually needed to let the driver and the card happily marry again
 ## Update Nvidia-driver 
 ```
 $apt search nvidia-driver # search for available driver version and take a look into nvidia to see what your card support:https://www.nvidia.com/Download/index.aspx?lang=en-us
