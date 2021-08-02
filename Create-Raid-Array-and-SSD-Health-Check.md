@@ -91,7 +91,8 @@ or $sudo rsync -aAXHv --exclude={"/tmp/*","/run/*","/mnt/*","/media/*","/lost+fo
 - This will take 12h++ since we are talking about 2TB... go home and relax!
 
 ### 5. Reboot the system and hope it works  
-**Before ```$sudo reboot```, think hardly that you have edited fstab and grub.cfg and mdadm.conf with them existing in the new root raid already.**
+**Before ```$sudo reboot```, think hardly that you have edited fstab and grub.cfg and mdadm.conf with them existing in the new root raid already.**  
+
 It might show some weird failure warning since now it is booting from a degraded Raid array.
 
 ### 6. Add the original disk and wait again for mdadm finish synicing  
