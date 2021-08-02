@@ -19,9 +19,9 @@ $sudo add-apt-repository ppa:graphics-drivers #use it if you can not see the new
 $sudo apt-get install nvidia-XXX
 $sudo apt-get update
 ```
-- after updating the system, a reboot is usually needed to let the driver and the card work to get nvidia-smi working agian
+- after updating the system, a reboot is needed to allow the driver and the card greeting each other and get nvidia-smi working agian
 ## Sudo apt upgrade again
-- perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well. But be carefull as in dgx-OS 4.6 the nvsm is only working with python3.6
+- perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well. 
 ```
 $sudo apt-get update # this update the view of the system software manager
 $sudo apt full-upgrade
@@ -50,20 +50,20 @@ sudo add-apt-repository ppa:deadsnakes/ppa # alternative ppa that has newest lib
 sudo apt-get install pythonX.Y,pythonX.Y-dev,pythonX.Y-venv # the old version still exist, they are all at /usr/bin/python*
 sudo update-alternatives --install /usr/bin/python3 python3 /usr(/local)/bin/pythonX.Y N # add the python as one alternative
 ```
-> However, often the new Python can not be found through apt. Just install them from source. It is very easy with some online guides.
+- However, often the new Python can not be found through apt. Just install them from source. It is very easy with some online guides.
 ```
 $sudo update-alternatives --config python3 # set prior for which python to use when hit "python3"
 ```
 **For Ubuntu 18 we should use python3.7 as OS default**  
 - if the above makes the apt_pkg module missing, do 
 ```
-sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /usr/lib/python3/dist-packages/apt_pkg.so
+$sudo cp /usr/lib/python3/dist-packages/apt_pkg.cpython-36m-x86_64-linux-gnu.so /usr/lib/python3/dist-packages/apt_pkg.so
 ```
 ## Now tensorflow
 :exclamation:  Build from source to enable customized C++ operation with the **correct GCC**. Also just forget about TF 1.X.  
 Check here for version support https://www.tensorflow.org/install/source#gpu  
 
-Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/versions/4.1.0/install-compile-source.html#bootstrap-bazel **Do not use installer for Bazel**
+- Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/versions/4.1.0/install-compile-source.html#bootstrap-bazel **Do not use installer for Bazel**
 
 **Download a clean git repo tensorflow** then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
 ./configure: 
@@ -77,7 +77,7 @@ Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/ve
 ```
 $.../output/bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
 ```
-If you have conda local installed cuda related pkg (cudatoolkit/magma-cuda), which confuses the PATH, perhapd you will need to comment out conda PATH entry at your ~/.bashrc, then better to log out and log in again and check your path with ```$echo "$PATH"```  
+> If you have conda local installed cuda related pkg (cudatoolkit/magma-cuda), which confuses the PATH, perhapd you will need to comment out conda PATH entry at your ~/.bashrc, then better to log out and log in again and check your path with ```$echo "$PATH"```  
 
 This will take some hours, leave it overnight for Bazel to work.
 
@@ -93,13 +93,13 @@ c = tf.matmul(a, b)
 > mind the two setting TF_FORCE_GPU_ALLOW_GROWTH=true and TF_CPP_MIN_LOG_LEVEL=3, see if they still works
 
 ## Update PyTorch
-> It pretty straight forward (no), just take LOOOOG time
+> It pretty straight forward, just take LOOOOG time
 
-Download the src pack and build from source (since we are using the newest CUDA) follow here:https://pytorch.org/
+- Download the src pack and build from source (since we are using the newest CUDA) follow here:https://pytorch.org/
 
 :exclamation: all steps in the github installation guide can be done without sudo except for the final `setup.py install`
 
-- verify if pytorch is using GPU with ```print(torch.rand(2,3).cuda())```. If it insist it is not complied with CUDA, uninstall it and reinstall with pip3.
+- verify if pytorch is using GPU with ```print(torch.rand(2,3).cuda())``` (do it outside the Pytorch folder). If it insist it is not complied with CUDA, uninstall it and reinstall with pip3.
 
 ## finally, Matlab
 > you will need to ask the IT group to issue an admin license so that it supports multi-users. 
