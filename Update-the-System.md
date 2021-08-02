@@ -10,7 +10,6 @@ sudo apt update #run system manager
 sudo apt full-upgrade -s #this will print out all possible updates. Updates should happen when they include security and cuda
 sudo apt full-upgrade 
 ```
-> after updating the system, a reboot is usually needed to let the driver and the card happily marry again
 ## Update Nvidia-driver 
 ```
 $apt search nvidia-driver # search for available driver version and take a look into nvidia to see what your card support:https://www.nvidia.com/Download/index.aspx?lang=en-us
@@ -19,7 +18,7 @@ $sudo add-apt-repository ppa:graphics-drivers #use it if you can not see the new
 $sudo apt-get install nvidia-XXX
 $sudo apt-get update
 ```
-> perhaps a reboot is needed to get nvidia-smi working agian
+> after updating the system, a reboot is usually needed to let the driver and the card work to get nvidia-smi working agian
 ## Sudo apt upgrade again
 - perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well. But be carefull as in dgx-OS 4.6 the nvsm is only working with python3.6
 ```
@@ -50,8 +49,7 @@ sudo add-apt-repository ppa:deadsnakes/ppa # alternative ppa that has newest lib
 sudo apt-get install pythonX.Y,pythonX.Y-dev,pythonX.Y-venv # the old version still exist, they are all at /usr/bin/python*
 sudo update-alternatives --install /usr/bin/python3 python3 /usr(/local)/bin/pythonX.Y N # add the python as one alternative
 ```
-:exclamation:  CAUSION! There can only be one pip in the system! Do not try to install python pip3, which means: DO NOT $pip install --upgrade pip!  
-However, often the new Python can not be found through apt. Just install them from source. It is very easy with some online guides.
+> However, often the new Python can not be found through apt. Just install them from source. It is very easy with some online guides.
 ```
 $sudo update-alternatives --config python3 # set prior for which python to use when hit "python3"
 ```
