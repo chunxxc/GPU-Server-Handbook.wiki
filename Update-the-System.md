@@ -6,9 +6,10 @@ Ubuntu - DGX OS - Python (can set lower version python as OS default)
 Bazel does not support Ubuntu 20 ??
 ## Update system package manager (around 10 min)
 ```
-sudo apt update #run system manager
-sudo apt full-upgrade -s #this will print out all possible updates. Updates should happen when they include security and cuda
-sudo apt full-upgrade 
+$sudo apt update #run system manager
+$sudo apt full-upgrade -s #this will print out all possible updates. Updates should happen when they include security and cuda
+$sudo apt full-upgrade 
+$sudo apt autoremove
 ```
 ## Update Nvidia-driver 
 ```
