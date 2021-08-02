@@ -1,9 +1,9 @@
 ### To decide on a software update, you need to check the compatibility
-**The Nvidia products (Driver-CUDA-cuDNN) often go hand-in-hand**  
-Nvidia driver + CUDA + cuDNN  (https://www.nvidia.com/Download/index.aspx https://docs.nvidia.com/deploy/cuda-compatibility/index.html#default-to-minor-version (there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)  
-Nvidia - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux https://pytorch.org/get-started/locally/ Tensorflow holds the real restrictions since Pytorch usually just go with what it is given)  
-Ubuntu - DGX OS - Python (can set lower version python as OS default)  
-Bazel does not support Ubuntu 20 ??
+> The Nvidia products (Driver-CUDA-cuDNN) often go hand-in-hand
+- Nvidia driver + CUDA + cuDNN  (https://www.nvidia.com/Download/index.aspx https://docs.nvidia.com/deploy/cuda-compatibility/index.html#default-to-minor-version (there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)  
+- Nvidia - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux https://pytorch.org/get-started/locally/ Tensorflow holds the real restrictions since Pytorch usually just go with what it is given)  
+- Ubuntu - DGX OS - Python (can set lower version python as OS default)  
+> Bazel does not support Ubuntu 20 ??
 ## Update system package manager (around 10 min)
 ```
 $sudo apt update #run system manager
@@ -19,7 +19,7 @@ $sudo add-apt-repository ppa:graphics-drivers #use it if you can not see the new
 $sudo apt-get install nvidia-XXX
 $sudo apt-get update
 ```
-> after updating the system, a reboot is usually needed to let the driver and the card work to get nvidia-smi working agian
+- after updating the system, a reboot is usually needed to let the driver and the card work to get nvidia-smi working agian
 ## Sudo apt upgrade again
 - perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well. But be carefull as in dgx-OS 4.6 the nvsm is only working with python3.6
 ```
