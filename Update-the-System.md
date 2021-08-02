@@ -81,7 +81,7 @@ $.../output/bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_
 
 This will take some hours, leave it overnight for Bazel to work.
 
-```$sudo pip3 build``` the package and things be good to go!
+- ```$sudo pip3 build``` the package and things be good to go!
 ## Check Tensorflow with none admin user account
 check if Tensorflow is using GPU with 
 - tf 2
