@@ -104,5 +104,3 @@ Download the src pack and build from source (since we are using the newest CUDA)
 
 ## finally, Matlab
 > you will need to ask the IT group to issue an admin license so that it supports multi-users. 
-
-:snowflake: The room is frozen and as dry as the desert. wear warm cloth
