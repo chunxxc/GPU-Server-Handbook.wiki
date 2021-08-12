@@ -99,7 +99,13 @@ c = tf.matmul(a, b)
 
 :exclamation: all steps in the github installation guide can be done without sudo except for the final `setup.py install`
 
-- verify if pytorch is using GPU with ```print(torch.rand(2,3).cuda())``` (do it outside the Pytorch folder). If it insist it is not complied with CUDA, uninstall it and reinstall with pip3.
+- verify if pytorch:(do it outside the Pytorch folder)
+```
+(activate python shell)
+>>>import torch
+>>>print(torch.rand(2,3).cuda())
+>>>print(torch.version.cuda)
+``` 
 
 ## finally, Matlab
 > you will need to ask the IT group to issue an admin license so that it supports multi-users. 
