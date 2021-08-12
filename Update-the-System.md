@@ -101,7 +101,6 @@ c = tf.matmul(a, b)
 
 - verify if pytorch:(do it outside the Pytorch folder)
 ```
-import torch
 print(torch.rand(2,3).cuda())
 print(torch.version.cuda)
 ``` 
