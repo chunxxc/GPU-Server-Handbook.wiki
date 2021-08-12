@@ -101,10 +101,9 @@ c = tf.matmul(a, b)
 
 - verify if pytorch:(do it outside the Pytorch folder)
 ```
-(activate python shell)
->>>import torch
->>>print(torch.rand(2,3).cuda())
->>>print(torch.version.cuda)
+import torch
+print(torch.rand(2,3).cuda())
+print(torch.version.cuda)
 ``` 
 
 ## finally, Matlab
