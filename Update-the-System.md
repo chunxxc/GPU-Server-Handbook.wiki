@@ -72,7 +72,7 @@ Check here for version support https://www.tensorflow.org/install/source#gpu
 * ROCM: no
 * TensorRT: NO
 * use clang as CUDA compiler: No  
-
+> if you want to use another CUDA, set the local env of LD_LIBRARY_PATH, PATH, TF_CUDA_PAHTS to be the desired one.
 **when bazel build, forget [--config=option], it is there for nothing, add --verbose_failures to expand error infos**  
 ```
 $.../output/bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
