@@ -65,14 +65,14 @@ Check here for version support https://www.tensorflow.org/install/source#gpu
 
 - Download the Bazel dist.zip and bootstrap it locally https://docs.bazel.build/versions/4.1.0/install-compile-source.html#bootstrap-bazel **Do not use installer for Bazel**
 
-**Download a clean git repo tensorflow** then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel, which is only needed locally to create the image)
+**Download a clean git repo tensorflow** then follow here:https://www.tensorflow.org/install/source (but be aware: all command should be done with 'sudo' except for Bazel and pip install deps, which is only needed locally to create the image)
 ./configure: 
 * OpenCL: No
 * ComeputeCPP: No
 * ROCM: no
 * TensorRT: NO
 * use clang as CUDA compiler: No  
-> if you want to use another CUDA, set the local env of LD_LIBRARY_PATH, PATH, TF_CUDA_PAHTS to be the desired one.
+> if you want to use another CUDA, set the local env of LD_LIBRARY_PATH, PATH, TF_CUDA_PAHTS to be the desired one.  
 **when bazel build, forget [--config=option], it is there for nothing, add --verbose_failures to expand error infos**  
 ```
 $.../output/bazel build --verbose_failures --config=cuda //tensorflow/tools/pip_package:build_pip_package
