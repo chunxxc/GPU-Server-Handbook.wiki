@@ -23,7 +23,8 @@ Optionaly use the purge command if there is more than 4 versions of CUDA on boar
 ```
 $sudo apt-get purge nvidia* 
 ```
-- after updating the system, a reboot is needed to allow the driver and the card greeting each other and get nvidia-smi working agian
+- after updating the system, a reboot is needed to allow the driver and the card greeting each other and get nvidia-smi working again
+> The dgx-station always need a manual press on the start button despite using 'reboot' command.
 ## Sudo apt upgrade again
 - perform another system software upgrade so that the dgx-os system is updated according to the gpu-driver as well. 
 ```
