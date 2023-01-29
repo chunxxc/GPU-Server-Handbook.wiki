@@ -11,13 +11,17 @@ $sudo apt full-upgrade -s #this will print out all possible updates. Updates sho
 $sudo apt full-upgrade 
 $sudo apt autoremove
 ```
-## Update Nvidia-driver 
+## Update Nvidia-driver
+- Check tensorflow and pytorch supported CUDA version before decision of driver version (also check python version). These two are always behind nvidia development. Then search for available driver version and take a look into nvidia to see what your card support:https://www.nvidia.com/Download/index.aspx?lang=en-us
 ```
-$apt search nvidia-driver # search for available driver version and take a look into nvidia to see what your card support:https://www.nvidia.com/Download/index.aspx?lang=en-us
-$sudo apt-get purge nvidia* # actually not recommanded to do so ( it attempts to erase raid0 too)
-$sudo add-apt-repository ppa:graphics-drivers #use it if you can not see the newest driver
+$apt search nvidia-driver 
+$sudo add-apt-repository ppa:graphics-drivers # use it if you can not see the newest driver
 $sudo apt-get install nvidia-XXX
 $sudo apt-get update
+```
+Optionaly use the purge command if there is more than 4 versions of CUDA on board. But highly not recommended because it attempts to erase raid0 too.
+```
+$sudo apt-get purge nvidia* 
 ```
 - after updating the system, a reboot is needed to allow the driver and the card greeting each other and get nvidia-smi working agian
 ## Sudo apt upgrade again
