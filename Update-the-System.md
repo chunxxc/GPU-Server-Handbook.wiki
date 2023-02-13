@@ -36,10 +36,7 @@ $sudo apt autoremove # remove the leftovers
 Follow this (better to go with run file)  https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal
 - remember to change the ENV path in /etc/bash.bashrc:
 ```
-export LD_LIBRARY_PATH=/usr/local/cuda-11.0/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}:/usr/local/cuda-11.0/extras/CUPTI/lib64
-export LD_LIBRARY_PATH=/usr/local/cuda-11.0/lib64\
-export PATH=/usr/local/cuda-11.0/bin${PATH:+:${PATH}}
-export GLPATH=/usr/lib export
+export CUDA_HOME=/usr/local/cuda-*.*
 ```
 then do:
 ```
