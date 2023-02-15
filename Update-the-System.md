@@ -36,7 +36,11 @@ $sudo apt autoremove # remove the leftovers
 Follow this (better to go with run file)  https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=deblocal
 - remember to change the ENV path in /etc/bash.bashrc:
 ```
+export LD_LIBRARY_PATH=/usr/local/cuda-*.*/lib64\ 
+export PATH=/usr/local/cuda-*.*/bin${PATH:+:${PATH}}       
 export CUDA_HOME=/usr/local/cuda-*.*
+export TF_FORCE_GPU_ALLOW_GROWTH=true #dynamic usage of memory, must have for sharing one gpu
+export TF_CPP_MIN_LOG_LEVEL=3  
 ```
 then do:
 ```
