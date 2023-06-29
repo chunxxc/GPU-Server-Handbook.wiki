@@ -12,8 +12,6 @@
 * [[Using Python]]
 * [[Using Tensorflow]]
 * [[Using Matlab]]
-* [[Tips for Speeding up!]]
-* [[User FAQ]]
 
 **Admin guide**
 
