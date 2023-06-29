@@ -13,9 +13,7 @@ Most of the information included here is accessible from your command-line acces
 - Number of P100: 1
 - VRAM: 16G
 
-## CPU 
-
-[Intel(R) Xeon(R) CPU E5-1650 3.50GHz](https://ark.intel.com/content/www/us/en/ark/products/82765/intel-xeon-processor-e5-1650-v3-15m-cache-3-50-ghz.html)
+- CPU [Intel(R) Xeon(R) CPU E5-1650 3.50GHz](https://ark.intel.com/content/www/us/en/ark/products/82765/intel-xeon-processor-e5-1650-v3-15m-cache-3-50-ghz.html)
 - Number of CPU: 12
 - RAM: 62.8kB
 
