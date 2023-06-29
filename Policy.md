@@ -1,7 +1,6 @@
-The servers operate under an honor-based policy:
-1. There are no hard-coded limits on your use of the server, but taking up all GPU or CPU for yourself strictly forbidden. Remeber always to leave some space for your fellow users. To ensure that, use command 'nvidia-smi' and 'htop' to check the GPU and CPU availability and utility both before and after deploying your process. You can put multiple processes on one GPU and it is recommended.
-2. For files larger than 500G please put under the fast_data folder inside your own home, which is a soft link to disk outside system disk. Use 'ncdu /directory' to monitor your disk usage. Using up all system disk will cause the essential linux function to fail.
-2. You are forbidden to use files from other users' directoroies without permission. If you have private file (such as private key), remember to change the read/write mode with 'chmod' command to prevent information leakage (most files are defautly readable to everyone). 
-3. The usually user-enabled ports are available for people that want to use web servers like jupyter notebook or tensorboard, except for Port 1024 the ssh access port. Please remember to close when not needed.
+The servers operate under an honour-based policy:
+1. There are no hard-coded limits on your use of the server, but taking up all GPU or CPU for yourself is strictly forbidden. Remember always to leave some space for your fellow users. To ensure that, use commands `nvidia-smi` and `htop` to check the GPU and CPU availability and utility both before and after deploying your process. You can put multiple processes on one GPU, and it is recommended.
+2. You are forbidden to use files from other users' directories without permission. If you have private files (such as a private key), remember to change the read/write mode with `chmod` command to prevent information leakage (most files are default readable to everyone). 
+3. The usually user-enabled ports are available for people that want to use web servers like Jupyter notebook or Tensorboard, except for Port 1024 the ssh access port. Please remember to close when not needed.
 
-If you have encountered any problem or want to report policy violation, please directly contact the administrator group.
+If you have encountered any problem or want to report a policy violation, please directly contact the administrator group.
