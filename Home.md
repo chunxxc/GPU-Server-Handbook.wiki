@@ -5,4 +5,4 @@ For any doubts, contact your friendly administrators
 | Name | e-mail |
 | -- | -- |
 | [Xuechun Xu](https://www.kth.se/profile/chunx) | chunx@kth.se |
-| [Pol del Aguila Pla](https://poldap.github.io) | poldap@kth.se | 
+| [Javier Kipen](https://www.kth.se/profile/kipen) | kipen@kth.se | 
