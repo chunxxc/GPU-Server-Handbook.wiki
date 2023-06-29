@@ -8,6 +8,10 @@ Most of the information included here is accessible from your command-line acces
 - VRAM Each: 32G
 - Number of CPU: 40
 - RAM Total: 252G
+## System HD drive
+- 1.8T
+## External SSD drive
+- 3X1.8T as raid0
 # GPU-equipped server 1 (`gpu1.ee.kth.se`)
 [Nvidia Tesla P100-PCIE-16GB](https://www.nvidia.com/en-us/data-center/tesla-p100/)
 - Number of P100: 1
@@ -16,6 +20,9 @@ Most of the information included here is accessible from your command-line acces
 - CPU [Intel(R) Xeon(R) CPU E5-1650 3.50GHz](https://ark.intel.com/content/www/us/en/ark/products/82765/intel-xeon-processor-e5-1650-v3-15m-cache-3-50-ghz.html)
 - Number of CPU: 12
 - RAM: 62.8kB
-
+## System HD drive
+- 2.4T
+## External SSD drive
+- 800G
 
 
