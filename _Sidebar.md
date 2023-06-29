@@ -5,7 +5,6 @@
 
 * [[Hardware]]
 * [[System]]
-* [[Useful Commands]]
 * [[Policy]]
 
 **User guide**
