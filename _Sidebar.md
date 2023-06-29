@@ -4,7 +4,6 @@
 **Servers' overview**
 
 * [[Hardware]]
-* [[System]]
 * [[Policy]]
 
 **User guide**
