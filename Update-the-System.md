@@ -1,9 +1,11 @@
+### The full manual of DGX station is available (https://docs.nvidia.com/dgx/dgx-station-user-guide/)
+It contains information for most trouble-shooting on hardware and kernels.
 ### To decide on a software update, you need to check the compatibility
 > The Nvidia products (Driver-CUDA-cuDNN) often go hand-in-hand
 - Nvidia driver + CUDA + cuDNN  (https://www.nvidia.com/Download/index.aspx https://docs.nvidia.com/deploy/cuda-compatibility/index.html#default-to-minor-version (there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)  
 - Nvidia - Python - Tensorflow - Pytorch  (https://www.tensorflow.org/install/source#linux https://pytorch.org/get-started/locally/ Tensorflow holds the real restrictions since Pytorch usually just go with what it is given)  
 - Ubuntu - DGX OS - Python (can set lower version python as OS default)  
-> Bazel does not support Ubuntu 20 ??
+> Bazel does not support Ubuntu 20 (2022). Please recheck for Bazel and Ubuntu compilability.
 ## Update system package manager (around 10 min)
 ```
 $sudo apt update #run system manager
@@ -13,15 +15,20 @@ $sudo apt autoremove
 ```
 ## Update Nvidia-driver
 - Check tensorflow and pytorch supported CUDA version before decision of driver version (also check python version). These two are always behind nvidia development. Then search for available driver version and take a look into nvidia to see what your card support:https://www.nvidia.com/Download/index.aspx?lang=en-us
+For non-interactive install:
 ```
 $apt search nvidia-driver 
 $sudo add-apt-repository ppa:graphics-drivers # use it if you can not see the newest driver
 $sudo apt-get install nvidia-XXX
 $sudo apt-get update
 ```
-Optionaly use the purge command if there is more than 4 versions of CUDA on board. But highly not recommended because it attempts to erase raid0 too.
+For interactive install (*.run file) (https://docs.nvidia.com/datacenter/tesla/tesla-installation-notes/index.html):
 ```
-$sudo apt-get purge nvidia* 
+sudo sh NVIDIA-Linux-x86_64-$DRIVER_VERSION.run
+```
+Optionally use the below purge command if you want a clean install or there are more than four versions of CUDA on board.
+```
+$sudo apt purge nvidia* libnvidia*
 ```
 - after updating the system, a reboot is needed to allow the driver and the card greeting each other and get nvidia-smi working again
 > The dgx-station always need a manual press on the start button despite using 'reboot' command.
