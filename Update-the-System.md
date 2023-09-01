@@ -1,5 +1,3 @@
-### The full manual of DGX station is available (https://docs.nvidia.com/dgx/dgx-station-user-guide/)
-It contains information for most trouble-shooting on hardware and kernels.
 ### To decide on a software update, you need to check the compatibility
 > The Nvidia products (Driver-CUDA-cuDNN) often go hand-in-hand
 - Nvidia driver + CUDA + cuDNN  (https://www.nvidia.com/Download/index.aspx https://docs.nvidia.com/deploy/cuda-compatibility/index.html#default-to-minor-version (there can only be one version of Nvidia kernel driver, but multi CUDA might be needed)  
