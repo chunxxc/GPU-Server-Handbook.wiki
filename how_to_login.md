@@ -18,7 +18,7 @@ On your local machine with Window system, run Putty conlient and configure the I
 There are also way to [ssh with Windows terminal](https://docs.microsoft.com/en-us/windows/terminal/tutorials/ssh)
 # After successful log in
 
-**Please carefully read [THE HONOR POLICY](the_honor_policy) before you deploy any process on the server.**
+**Please carefully read [THE HONOR POLICY](Policy) before you deploy any process on the server.**
 
 
 ## Log out the server with ctrl+d or type 'exit' ##
