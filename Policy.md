@@ -7,7 +7,7 @@ The servers operate under an ***honour-based policy***:
 
 There are two things to check before you start a job:
 
-* Check GPU status with ```nvidia-smi```. This will print the GPU status window (once): temperature, power usage, memory usage, utility,  list of process on GPU. In principle, it is good to avoid using an occupied GPU. (use ```export CUDA_VISIBLE_DEVICES=N``` to select use GPU number N=[0,1,2,3]) Otherwise, 1. check the power usage for a consecutive 5 second to see if it is close to 250w (>300W will cause system shutdown), 2. check memory usage since lack of space will cause OOM problem. 
+* Check GPU status with ```nvidia-smi```. This will print the GPU status window (one second): temperature, power usage, memory usage, utility,  list of process on GPU. In principle, it is good to avoid using an occupied GPU.(use ```export CUDA_VISIBLE_DEVICES=N``` to select use GPU number N=[0,1,2,3]) Otherwise, 1. check the power usage for a consecutive 5 second to see if it is close to 250w (>300W will cause system shutdown), 2. check memory usage since lack of space will cause OOM problem. 
 **if you see the temperature is >80C please report to the admin**
 
 * Check CPU status with 'htop' before you issue multi-thread process. This will show a dynamic window on full list of process. Quit the window by type 'q'.
