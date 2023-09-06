@@ -3,7 +3,8 @@ The servers operate under an ***honour-based policy***:
 2. **You are forbidden to use files from other users' directories without permission.**
 > To protect you own private files (such as a private key), change the mode with `chmod` so that they are only readable/writable for you (most files are default readable to everyone). 
 3. The can use any port for web servers (like Jupyter notebook or Tensorboard) except for Port 1024, which is the ssh access port. Please remember to close when not needed. **Streaming the screen is forbidden.**
-4. DGX user: Put your large data files (>10G) in the ~/raid_storage (3.5T). Put your script outside the ~/raid_storage for auto backup. GPU1 user: There is no separate space for large files, but if you want fast OI, put data in fast_data (500G).
+4. DGX user: Put your large data files (>10G) in the ~/raid_storage (5.2T). Put your script outside the ~/raid_storage for auto backup. GPU1 user: There is no separate space for large files, but if you want fast OI, put data in fast_data (800G). ([Hardware](Hardware))
+
 
 There are two things to check before you start a job:
 
