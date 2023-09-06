@@ -7,9 +7,11 @@ The servers operate under an ***honour-based policy***:
 
 
 There are two things to check before you start a job:
+* Use ```export CUDA_VISIBLE_DEVICES=N``` to select use one GPU with index N=[0,1,2,3]
+* Check GPU status with ```nvidia-smi```. This will print the GPU status window (one second): temperature, power usage, memory usage, utility,  list of process on GPU. In principle, **it is good to avoid using an occupied GPU**. Otherwise, 
+    * Check if the max power usage for a consecutive 5 seconds is below 250w (>300W will cause system shutdown), 
+    * Check if the free memory is enough for your process to avoid the OOM problem. 
 
-* Check GPU status with ```nvidia-smi```. This will print the GPU status window (one second): temperature, power usage, memory usage, utility,  list of process on GPU. In principle, **it is good to avoid using an occupied GPU**. Otherwise, 1. check if the max power usage for a consecutive 5 seconds is below 250w (>300W will cause system shutdown), 2. check if the free memory is enough for your process to avoid the OOM problem. 
->use ```export CUDA_VISIBLE_DEVICES=N``` to select use GPU number N=[0,1,2,3]
 
 
 **if you see the temperature is >80C please report to the admin**
