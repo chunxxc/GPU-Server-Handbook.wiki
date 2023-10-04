@@ -15,9 +15,8 @@ who
 ```
 To list the existing users:
 ```
-less /etc/passwd
+cat /etc/passwd
 ```
-and quit with 'q'
 
 ## If root is mounted as read-only
 ```
