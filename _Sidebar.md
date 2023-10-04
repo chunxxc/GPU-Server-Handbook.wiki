@@ -19,7 +19,7 @@
 * [[Update the System]]
 * [[Create Raid Array and SSD Health Check]]
 * [[Troubleshooting]]
-* [[Admin FAQ]]
+* [[Admin Troubleshooting]]
 
 **Other**
 
