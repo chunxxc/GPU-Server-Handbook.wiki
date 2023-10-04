@@ -18,7 +18,6 @@
 * [Creat New User](creat_new_user)
 * [[Update the System]]
 * [[Create Raid Array and SSD Health Check]]
-* [[Troubleshooting]]
 * [[Admin Troubleshooting]]
 
 **Other**
