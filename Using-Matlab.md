@@ -1,1 +1,1 @@
-:exclamation:  page_facing_up: Since the student license can only be activated for one end-user, we are trying to get an administrator license from IT apartment :page_with_curl: . Local installation is currently hard to complete since the GUI is needed for the installer, and the ISO version can only be acquired with administrator license.
+:exclamation:  Since the student license can only be activated for one end-user, the server usage of Matlab requires an administrator license from IT apartment. If you must need Matlab with GPU feature, please propose to admin.
