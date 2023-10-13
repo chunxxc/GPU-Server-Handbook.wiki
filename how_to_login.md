@@ -17,6 +17,7 @@ On your local machine with a Windows system, run Putty client and configure the 
 
 There are also ways to [ssh with Windows terminal](https://docs.microsoft.com/en-us/windows/terminal/tutorials/ssh)
 # After successful login
+The server is with Linux OS and only allows interaction through the terminal. There are plenty guides online to get familiar with it, e.g. [command line for beginners](https://ubuntu.com/tutorials/command-line-for-beginners#3-opening-a-terminal).
 ## Transfer data between local and server ##
 Two commands are useful when transferring data back and forth:```scp``` and ```sshfs```.
 
