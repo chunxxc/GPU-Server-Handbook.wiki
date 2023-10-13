@@ -30,7 +30,7 @@ scp -P port -r user@server:directory/ localdirectory/ #copy entire target direct
 ```
 sshfs -p port user@server:directory/ localdirectory/ #mount the directory on server to local as localdirectory/, note that the localdirectory must be empty pre-mounting. 
 ```
-Check our other pages [Using Python](Using Python) for more Python-related commands.
+Check our other pages [[Using Python]] for more Python-related commands.
 
 **Please carefully read [THE HONOR POLICY](Policy) before you deploy any process on the server.**
 ## Log out the server with ctrl+d or type 'exit' ##
