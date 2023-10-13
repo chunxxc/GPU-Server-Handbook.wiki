@@ -28,9 +28,9 @@ scp -P port -r user@server:directory/ localdirectory/ #copy entire target direct
 
 ```sshfs``` (ssh filesystem) [man](https://man.archlinux.org/man/sshfs.1) can mount a filesystem (i.e. directory and its subdirectories) between local and host in both directions. Note that it is not exact a copy, meaning the files still physically exited in its original location. However, the changes you made in one location will be synced immediately to the other. Example:
 ```
-sshfs -p port user@server:directory/ localdirectory/ #mount the directory on server to local as localdirectory/, note that the localdirectory must be empty pre mounting. 
+sshfs -p port user@server:directory/ localdirectory/ #mount the directory on server to local as localdirectory/, note that the localdirectory must be empty pre-mounting. 
 ```
-Check our other pages [Using Python](Using Python) for more python related commands.
+Check our other pages [Using Python](Using Python) for more Python-related commands.
 
 **Please carefully read [THE HONOR POLICY](Policy) before you deploy any process on the server.**
 ## Log out the server with ctrl+d or type 'exit' ##
